@@ -1,45 +1,11 @@
-import { Bell, ChevronDown, Globe, Menu, Search } from 'lucide-react'
+import { Bell, Menu, Search } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/app/auth-context'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { LANGUAGES } from '@/i18n'
-
-/** Choix de la langue EN / FR (Figma › Topbar › Language). */
-function LanguageSwitcher() {
-  const { t, i18n } = useTranslation()
-  const current = i18n.language.startsWith('en') ? 'en' : 'fr'
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label={t('topbar.language')}
-        className="flex h-8 cursor-pointer items-center gap-1.5 rounded-field border border-border px-2.5 text-body font-semibold text-text-muted hover:bg-neutral-bg"
-      >
-        <Globe className="size-4" aria-hidden />
-        {current.toUpperCase()}
-        <ChevronDown className="size-3.5" aria-hidden />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup value={current} onValueChange={(lng) => void i18n.changeLanguage(lng)}>
-          {LANGUAGES.map((lng) => (
-            <DropdownMenuRadioItem key={lng} value={lng}>
-              {lng === 'fr' ? 'Français' : 'English'}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 /**
  * Barre du haut 64 px (Figma › Components › Topbar) :
