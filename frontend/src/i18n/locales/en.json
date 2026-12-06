@@ -32,27 +32,101 @@
     "notifications": "Notifications"
   },
   "pages": {
-    "login": { "title": "Sign in", "uc": "Authentication and roles (E1)" },
-    "meetings": { "title": "Meetings", "description": "Record a meeting live, or import an existing recording.", "uc": "UC1" },
-    "newMeeting": { "title": "New meeting", "uc": "UC1, triggers UC10" },
-    "ready": { "title": "Ready to record", "uc": "UC1 (live capture)" },
-    "live": { "title": "Live meeting", "uc": "UC1 + UC10" },
-    "finalizing": { "title": "Finalizing", "uc": "UC10" },
-    "review": { "title": "Meeting review", "uc": "UC2, UC8" },
-    "editBlock": { "title": "Edit block", "uc": "UC2, UC4" },
-    "assignSpeaker": { "title": "Assign speaker", "uc": "UC3" },
-    "search": { "title": "Search", "uc": "UC5" },
-    "syntheses": { "title": "Syntheses", "uc": "UC7" },
-    "actions": { "title": "Actions & decisions", "uc": "UC6" },
-    "dashboard": { "title": "Dashboard", "uc": "UC7" },
-    "users": { "title": "Users", "uc": "UC9" },
-    "glossary": { "title": "Glossary", "uc": "Abbreviation glossary" },
-    "settings": { "title": "Settings", "uc": "Cross-cutting (language, GDPR)" }
+    "login": {
+      "title": "Sign in",
+      "uc": "Authentication and roles (E1)"
+    },
+    "meetings": {
+      "title": "Meetings",
+      "description": "Record a meeting live, or import an existing recording.",
+      "uc": "UC1"
+    },
+    "newMeeting": {
+      "title": "New meeting",
+      "uc": "UC1, triggers UC10"
+    },
+    "ready": {
+      "title": "Ready to record",
+      "uc": "UC1 (live capture)"
+    },
+    "live": {
+      "title": "Live meeting",
+      "uc": "UC1 + UC10"
+    },
+    "finalizing": {
+      "title": "Finalizing",
+      "uc": "UC10"
+    },
+    "review": {
+      "title": "Meeting review",
+      "uc": "UC2, UC8"
+    },
+    "editBlock": {
+      "title": "Edit block",
+      "uc": "UC2, UC4"
+    },
+    "assignSpeaker": {
+      "title": "Assign speaker",
+      "uc": "UC3"
+    },
+    "search": {
+      "title": "Search",
+      "uc": "UC5"
+    },
+    "syntheses": {
+      "title": "Syntheses",
+      "uc": "UC7"
+    },
+    "actions": {
+      "title": "Actions & decisions",
+      "uc": "UC6"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "uc": "UC7"
+    },
+    "users": {
+      "title": "Users",
+      "uc": "UC9"
+    },
+    "glossary": {
+      "title": "Glossary",
+      "uc": "Abbreviation glossary"
+    },
+    "settings": {
+      "title": "Settings",
+      "uc": "Cross-cutting (language, GDPR)"
+    }
   },
   "login": {
-    "demo": "Demo sign-in (temporary)",
-    "asAdmin": "Enter as admin",
-    "asEditor": "Enter as editor"
+    "title": "Sign in",
+    "subtitle": "Welcome back. Use your work account.",
+    "email": "Email",
+    "emailPlaceholder": "name@company.com",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "forgotHelp": "Contact your administrator to reset your password.",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "Incorrect email or password.",
+      "unknown": "Sign-in failed. Please try again."
+    },
+    "demo": "Demo: olivier.mogonel@videosynthese.com (admin) or alice.dupont@videosynthese.com (editor), password \"demo\".",
+    "hero": {
+      "title": "Turn every meeting into structured, searchable minutes — live.",
+      "text": "Start the recording when the meeting begins: E-reunion transcribes, recognises who is speaking and builds the minutes block by block while you talk.",
+      "feature1": "Live transcription and blocks while you talk",
+      "feature2": "Speakers detected, named in one click",
+      "feature3": "AI proposes, you validate — nothing counts until you do"
+    },
+    "footer": "VideoSynthese · E-reunion © 2026"
   },
   "notFound": {
     "title": "Page not found",

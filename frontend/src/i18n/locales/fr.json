@@ -32,27 +32,101 @@
     "notifications": "Notifications"
   },
   "pages": {
-    "login": { "title": "Connexion", "uc": "Authentification et rôles (E1)" },
-    "meetings": { "title": "Réunions", "description": "Enregistrez une réunion en direct ou importez un enregistrement existant.", "uc": "UC1" },
-    "newMeeting": { "title": "Nouvelle réunion", "uc": "UC1, déclenche UC10" },
-    "ready": { "title": "Prêt à enregistrer", "uc": "UC1 (capture en direct)" },
-    "live": { "title": "Réunion en direct", "uc": "UC1 + UC10" },
-    "finalizing": { "title": "Finalisation", "uc": "UC10" },
-    "review": { "title": "Relecture de la réunion", "uc": "UC2, UC8" },
-    "editBlock": { "title": "Modifier le bloc", "uc": "UC2, UC4" },
-    "assignSpeaker": { "title": "Attribuer l'intervenant", "uc": "UC3" },
-    "search": { "title": "Recherche", "uc": "UC5" },
-    "syntheses": { "title": "Synthèses", "uc": "UC7" },
-    "actions": { "title": "Actions et décisions", "uc": "UC6" },
-    "dashboard": { "title": "Tableau de bord", "uc": "UC7" },
-    "users": { "title": "Utilisateurs", "uc": "UC9" },
-    "glossary": { "title": "Glossaire", "uc": "Glossaire des abréviations" },
-    "settings": { "title": "Paramètres", "uc": "Transverse (langue, RGPD)" }
+    "login": {
+      "title": "Connexion",
+      "uc": "Authentification et rôles (E1)"
+    },
+    "meetings": {
+      "title": "Réunions",
+      "description": "Enregistrez une réunion en direct ou importez un enregistrement existant.",
+      "uc": "UC1"
+    },
+    "newMeeting": {
+      "title": "Nouvelle réunion",
+      "uc": "UC1, déclenche UC10"
+    },
+    "ready": {
+      "title": "Prêt à enregistrer",
+      "uc": "UC1 (capture en direct)"
+    },
+    "live": {
+      "title": "Réunion en direct",
+      "uc": "UC1 + UC10"
+    },
+    "finalizing": {
+      "title": "Finalisation",
+      "uc": "UC10"
+    },
+    "review": {
+      "title": "Relecture de la réunion",
+      "uc": "UC2, UC8"
+    },
+    "editBlock": {
+      "title": "Modifier le bloc",
+      "uc": "UC2, UC4"
+    },
+    "assignSpeaker": {
+      "title": "Attribuer l'intervenant",
+      "uc": "UC3"
+    },
+    "search": {
+      "title": "Recherche",
+      "uc": "UC5"
+    },
+    "syntheses": {
+      "title": "Synthèses",
+      "uc": "UC7"
+    },
+    "actions": {
+      "title": "Actions et décisions",
+      "uc": "UC6"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "uc": "UC7"
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "uc": "UC9"
+    },
+    "glossary": {
+      "title": "Glossaire",
+      "uc": "Glossaire des abréviations"
+    },
+    "settings": {
+      "title": "Paramètres",
+      "uc": "Transverse (langue, RGPD)"
+    }
   },
   "login": {
-    "demo": "Connexion de démonstration (provisoire)",
-    "asAdmin": "Entrer comme administrateur",
-    "asEditor": "Entrer comme rédacteur"
+    "title": "Connexion",
+    "subtitle": "Bon retour. Utilisez votre compte professionnel.",
+    "email": "Email",
+    "emailPlaceholder": "prenom.nom@entreprise.com",
+    "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "remember": "Se souvenir de moi",
+    "forgot": "Mot de passe oublié ?",
+    "forgotHelp": "Contactez votre administrateur pour réinitialiser votre mot de passe.",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "errors": {
+      "emailRequired": "Saisissez votre adresse email.",
+      "emailInvalid": "Saisissez une adresse email valide.",
+      "passwordRequired": "Saisissez votre mot de passe.",
+      "invalidCredentials": "Email ou mot de passe incorrect.",
+      "unknown": "La connexion a échoué. Réessayez."
+    },
+    "demo": "Démo : olivier.mogonel@videosynthese.com (admin) ou alice.dupont@videosynthese.com (rédacteur), mot de passe « demo ».",
+    "hero": {
+      "title": "Transformez chaque réunion en compte rendu structuré et consultable, en direct.",
+      "text": "Lancez l'enregistrement au début de la réunion : E-Réunion transcrit, reconnaît qui parle et rédige le compte rendu bloc par bloc pendant que vous parlez.",
+      "feature1": "Transcription et blocs en direct pendant que vous parlez",
+      "feature2": "Intervenants détectés, nommés en un clic",
+      "feature3": "L'IA propose, vous validez : rien ne compte avant votre accord"
+    },
+    "footer": "VideoSynthese · E-Réunion © 2026"
   },
   "notFound": {
     "title": "Page introuvable",

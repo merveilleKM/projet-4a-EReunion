@@ -4,7 +4,8 @@ import type { User } from '@/api/types'
 export interface AuthState {
   /** Utilisateur connecté, ou null si personne n'est connecté. */
   user: User | null
-  login: (user: User) => void
+  /** remember = true : la session survit à la fermeture du navigateur. */
+  login: (user: User, remember?: boolean) => void
   logout: () => void
 }
 
