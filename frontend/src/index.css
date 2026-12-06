@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens E-Réunion — repris de la page Figma « Style guide ».
+ * Chaque variable --color-xxx devient une classe Tailwind : bg-xxx, text-xxx, border-xxx.
+ * Charte : bleu = action principale · violet = ce qui vient de l'IA · rouge = enregistrement en direct.
+ */
+@theme {
+  /* Polices */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Couleurs principales et neutres */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #eff6ff;
+  --color-navy: #1e3a8a;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-placeholder: #94a3b8;
+  --color-border-strong: #cbd5e1;
+  --color-border: #e2e8f0;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  /* États (fond de badge / texte) */
+  --color-success-bg: #dcfce7;
+  --color-success: #15803d;
+  --color-warning-bg: #fef3c7;
+  --color-warning: #b45309;
+  --color-error-bg: #fee2e2;
+  --color-error: #b91c1c;
+  --color-info-bg: #dbeafe;
+  --color-info: #1d4ed8;
+  --color-ai-bg: #ede9fe;
+  --color-ai: #6d28d9;
+  --color-neutral-bg: #f1f5f9;
+  --color-neutral: #475569;
+  --color-live: #dc2626;
+
+  /* Intervenants et thèmes (toujours affichés avec un nom en texte) */
+  --color-speaker-blue: #2563eb;
+  --color-speaker-teal: #0d9488;
+  --color-speaker-orange: #c2410c;
+  --color-speaker-violet: #7c3aed;
+  --color-speaker-pink: #be185d;
+  --color-speaker-green: #4d7c0f;
+  --color-speaker-sky: #0369a1;
+  --color-speaker-slate: #64748b;
+
+  /* Échelle typographique (taille / interligne / graisse) */
+  --text-display: 36px;
+  --text-display--line-height: 44px;
+  --text-display--font-weight: 700;
+  --text-h1: 26px;
+  --text-h1--line-height: 34px;
+  --text-h1--font-weight: 600;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-h2--font-weight: 600;
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-small: 13px;
+  --text-small--line-height: 18px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 600;
+
+  /* Rayons : champ / bouton 6 · carte 10 · modale 12 · pilule 999 */
+  --radius-field: 6px;
+  --radius-card: 10px;
+  --radius-modal: 12px;
+
+  /* Ombres */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow-dropdown: 0 4px 12px rgb(15 23 42 / 0.1);
+  --shadow-modal: 0 20px 40px rgb(0 0 0 / 0.2);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Accessibilité : anneau de focus bleu visible au clavier sur tout élément interactif */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Respecte le réglage système « réduire les animations » */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
