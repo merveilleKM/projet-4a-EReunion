@@ -1,15 +1,16 @@
-import { AlertTriangle, Calendar, Headphones, Mic, Monitor, Paperclip, Radio, Sparkles, Upload, Users } from 'lucide-react'
+import { AlertTriangle, Calendar, Paperclip, Radio, Sparkles, Upload, Users } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { AudioSource, MeetingSource } from '@/api/types'
+import type { MeetingSource } from '@/api/types'
+import { AudioSourcePicker } from '@/components/meeting/AudioSourcePicker'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatSize } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { formatSize, IMPORT_ACCEPT, LANGUAGE_CODES, type StepProps } from './form'
+import { IMPORT_ACCEPT, LANGUAGE_CODES, type StepProps } from './form'
 
 /** Bouton radio rond de 18 px (natif, donc accessible : flèches du clavier, lecteur d'écran). */
 const radioClasses =
@@ -72,12 +73,6 @@ function CaptureOption({
   )
 }
 
-const AUDIO_SOURCES: { value: AudioSource; icon: typeof Mic }[] = [
-  { value: 'room', icon: Mic },
-  { value: 'app', icon: Monitor },
-  { value: 'both', icon: Headphones },
-]
-
 /** Étape 4 · Capture (seule étape dessinée dans le Figma) : direct ou import. */
 export function StepCapture({ form, update, errors, onEdit }: StepProps & { onEdit: () => void }) {
   const { t, i18n } = useTranslation()
@@ -122,34 +117,12 @@ export function StepCapture({ form, update, errors, onEdit }: StepProps & { onEd
           badge={<Badge variant="info">{t('newMeeting.capture.live.recommended')}</Badge>}
           icon={<Radio className="size-[22px] shrink-0 text-live" aria-hidden />}
         >
-          {/* Source audio : boutons segmentés (radios natifs masqués) */}
-          <fieldset className="flex flex-col gap-1.5">
-            <legend className="mb-1.5 text-body font-semibold text-text">{t('newMeeting.capture.audio.label')}</legend>
-            <div className="flex overflow-hidden rounded-field border border-border-strong bg-surface">
-              {AUDIO_SOURCES.map(({ value, icon: Icon }) => (
-                <label
-                  key={value}
-                  className={cn(
-                    'flex h-[34px] flex-1 cursor-pointer items-center justify-center gap-1.5 border-l border-border-strong px-2 text-small first:border-l-0',
-                    'has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-primary',
-                    form.audioSource === value ? 'bg-primary font-semibold text-surface' : 'text-text hover:bg-neutral-bg',
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="nm-audio"
-                    value={value}
-                    checked={form.audioSource === value}
-                    onChange={() => update({ audioSource: value })}
-                    className="sr-only"
-                  />
-                  <Icon className="size-3.5 shrink-0" aria-hidden />
-                  <span className="truncate">{t(`newMeeting.capture.audio.${value}`)}</span>
-                </label>
-              ))}
-            </div>
-            <p className="text-small text-text-muted">{t('newMeeting.capture.audio.hint')}</p>
-          </fieldset>
+          <AudioSourcePicker
+            name="nm-audio"
+            value={form.audioSource}
+            onChange={(audioSource) => update({ audioSource })}
+            hint={t('newMeeting.capture.audio.hint')}
+          />
 
           <div className="grid gap-3 sm:grid-cols-2">
             {(['spokenLanguage', 'minutesLanguage'] as const).map((key) => (

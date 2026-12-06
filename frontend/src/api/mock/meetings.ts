@@ -17,6 +17,13 @@ export const mockMeetings: Meeting[] = [
   {
     id: 'm2', title: 'Sprint review #4', agendaCount: 3, startsAt: '2026-11-14T14:00:00',
     durationSec: null, participants: [p.alice, p.olivier, p.karim], source: 'live', status: 'scheduled',
+    // Contenu repris de l'écran 04 « Ready to record »
+    agenda: ['Q4 budget follow-up', 'Launch campaign — TV spot', 'Supplier delays (batch 2)'],
+    documents: [
+      { name: 'Budget_Q4_2026.xlsx', size: 84 * 1024 },
+      { name: 'Launch_plan_v3.pdf', size: 1.2 * 1024 * 1024 },
+    ],
+    capture: { audioSource: 'room', spokenLanguage: 'fr', minutesLanguage: 'fr', aiDraft: true },
   },
   {
     id: 'm3', title: 'Product launch review', agendaCount: 5, startsAt: '2026-11-10T09:30:00',

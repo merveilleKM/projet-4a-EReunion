@@ -324,5 +324,107 @@
       "imported": "Import lancé : traitement en cours",
       "error": "La réunion n'a pas pu être créée"
     }
+  },
+  "ready": {
+    "loading": "Chargement de la réunion",
+    "loadError": "Impossible de charger la réunion.",
+    "notFound": {
+      "title": "Réunion introuvable",
+      "text": "Cette réunion n'existe pas ou a été supprimée.",
+      "back": "Retour aux réunions"
+    },
+    "breadcrumb": "Fil d'Ariane",
+    "expected_one": "{{count}} participant attendu",
+    "expected_other": "{{count}} participants attendus",
+    "agendaItems_one": "{{count}} point à l'ordre du jour",
+    "agendaItems_other": "{{count}} points à l'ordre du jour",
+    "scheduledAt": "Planifiée · {{time}}",
+    "cancel": "Annuler",
+    "editMeeting": "Modifier la réunion",
+    "start": "Lancer l'enregistrement",
+    "startHint": "Cliquez sur le bouton ou appuyez sur Espace quand la réunion commence. Vous pourrez mettre en pause, marquer une décision ou ajouter une note à tout moment.",
+    "startError": "Impossible de lancer l'enregistrement. Réessayez.",
+    "audio": {
+      "title": "Test audio",
+      "status": {
+        "idle": "Micro non testé",
+        "requesting": "Autorisation en attente…",
+        "listening": "Aucun son détecté pour l'instant",
+        "ok": "✓ Signal OK — on vous entend",
+        "denied": "Micro inaccessible",
+        "unsupported": "Test indisponible"
+      },
+      "help": {
+        "denied": "Autorisez l'accès au micro dans votre navigateur, puis relancez le test.",
+        "unsupported": "Ce navigateur ne donne pas accès au micro (la page doit être en https ou sur localhost)."
+      },
+      "test": "Tester le micro",
+      "stopTest": "Arrêter le test",
+      "microphone": "Micro",
+      "defaultMic": "Micro par défaut",
+      "micN": "Micro {{n}}",
+      "level": "Niveau d'entrée",
+      "tip": "Astuce : posez l'ordinateur au milieu de la table. En réunion hybride, choisissez « Les deux » pour capter aussi les participants à distance."
+    },
+    "options": {
+      "title": "Transcription en direct",
+      "spoken": "Parlé :",
+      "aiBadge": "IA",
+      "draft": {
+        "title": "Rédiger les blocs en direct",
+        "text": "Un nouveau bloc à chaque changement d'intervenant ou de sujet."
+      },
+      "figures": {
+        "title": "Vérifier les chiffres",
+        "text": "Les montants et % prononcés sont comparés aux documents de référence."
+      },
+      "abbreviations": {
+        "title": "Détecter les abréviations",
+        "text": "Les sigles sont soulignés et ajoutés au glossaire."
+      },
+      "subtitles": {
+        "title": "Afficher les sous-titres en direct",
+        "text": "De grands sous-titres pour les participants qui en ont besoin."
+      },
+      "aiNote": "Tout ce que l'IA rédige reste « À relire » et n'est pris en compte qu'après validation par une personne."
+    },
+    "consent": {
+      "title": "Consentement à l'enregistrement",
+      "text": "Informez les participants que la réunion est enregistrée et transcrite, et de la durée de conservation (RGPD).",
+      "check": "Tous les participants ont été informés",
+      "error": "Confirmez que les participants ont été informés avant de lancer l'enregistrement."
+    },
+    "participants": {
+      "title": "Participants attendus ({{count}})",
+      "text": "Leurs voix leur sont associées pendant ou après la réunion.",
+      "add": "Ajouter",
+      "addLabel": "Ajouter un participant",
+      "none": "Tout l'annuaire est déjà invité.",
+      "empty": "Aucun participant pour l'instant.",
+      "added": "{{name}} a été ajouté(e)"
+    },
+    "agenda": {
+      "title": "Ordre du jour",
+      "empty": "Aucun point à l'ordre du jour."
+    },
+    "documents": {
+      "title": "Documents de référence",
+      "empty": "Aucun document joint.",
+      "types": {
+        "excel": "Excel",
+        "pdf": "PDF",
+        "powerpoint": "PowerPoint",
+        "word": "Word",
+        "other": "Fichier"
+      }
+    },
+    "edit": {
+      "title": "Modifier la réunion",
+      "text": "Les changements sont visibles par tous les participants.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "saved": "Réunion mise à jour",
+      "error": "La modification a échoué"
+    }
   }
 }

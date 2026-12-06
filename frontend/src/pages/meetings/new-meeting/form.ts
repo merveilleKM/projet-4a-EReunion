@@ -69,15 +69,3 @@ export const LANGUAGE_CODES = ['fr', 'en', 'es', 'de'] as const
 /** Formats acceptés à l'import (UC1) et taille maximale : 2 Go. */
 export const IMPORT_ACCEPT = '.mp4,.mov,.webm,.mp3,.wav,video/mp4,video/quicktime,video/webm,audio/mpeg,audio/wav'
 export const IMPORT_MAX_BYTES = 2 * 1024 ** 3
-
-/** "12,4 Mo" — taille lisible d'un fichier. */
-export function formatSize(bytes: number, lang: string) {
-  const units = lang === 'en' ? ['B', 'KB', 'MB', 'GB'] : ['o', 'Ko', 'Mo', 'Go']
-  let value = bytes
-  let unit = 0
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024
-    unit++
-  }
-  return `${value.toLocaleString(lang, { maximumFractionDigits: 1 })} ${units[unit]}`
-}

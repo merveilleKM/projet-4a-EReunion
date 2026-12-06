@@ -99,7 +99,7 @@ export default function NewMeetingDialog() {
       startsAt: `${form.date}T${form.time}:00`,
       agenda: agendaItems(form),
       participants: allPeople.filter((p) => form.participantIds.includes(p.id)),
-      documentNames: form.documents.map((d) => d.name),
+      documents: form.documents,
       source: form.source,
       capture: {
         audioSource: form.audioSource,

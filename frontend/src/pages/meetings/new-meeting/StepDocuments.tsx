@@ -2,7 +2,8 @@ import { FileText, Paperclip, X } from 'lucide-react'
 import { useRef, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import { formatSize, type StepProps } from './form'
+import { formatSize } from '@/lib/format'
+import type { StepProps } from './form'
 
 /**
  * Étape 3 · Documents de référence (facultatif) : ordre du jour, présentation…

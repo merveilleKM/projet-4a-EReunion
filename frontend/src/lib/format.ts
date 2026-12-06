@@ -33,3 +33,15 @@ export function formatDuration(totalSec: number) {
   if (minutes < 60) return `${minutes} min`
   return `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`
 }
+
+/** "12,4 Mo" — taille lisible d'un fichier. */
+export function formatSize(bytes: number, lang: string) {
+  const units = lang === 'en' ? ['B', 'KB', 'MB', 'GB'] : ['o', 'Ko', 'Mo', 'Go']
+  let value = bytes
+  let unit = 0
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024
+    unit++
+  }
+  return `${value.toLocaleString(lang, { maximumFractionDigits: 1 })} ${units[unit]}`
+}

@@ -20,6 +20,14 @@ export interface Participant {
   id: string
   name: string
   color: PaletteColor
+  /** Fonction dans l'entreprise (affichée dans la liste des participants attendus). */
+  jobTitle?: string
+}
+
+/** Document de référence joint à la réunion (nom + taille en octets). */
+export interface MeetingDocument {
+  name: string
+  size: number
 }
 
 /** Origine de la vidéo : capture en direct ou fichier importé (UC1). */
@@ -53,7 +61,7 @@ export interface Meeting {
   startedBy?: string
   /** Points de l'ordre du jour, documents de référence et réglages de capture (écran 03). */
   agenda?: string[]
-  documentNames?: string[]
+  documents?: MeetingDocument[]
   capture?: CaptureSettings
 }
 
@@ -67,6 +75,10 @@ export interface CaptureSettings {
   minutesLanguage: string
   /** L'IA rédige des blocs pendant l'enregistrement (à valider ensuite). */
   aiDraft: boolean
+  /** Options IA réglées sur l'écran 04 « Prêt à enregistrer ». */
+  checkFigures?: boolean
+  detectAbbreviations?: boolean
+  liveSubtitles?: boolean
 }
 
 /** Données saisies dans la modale « Nouvelle réunion ». */
@@ -75,7 +87,7 @@ export interface NewMeetingInput {
   startsAt: string
   agenda: string[]
   participants: Participant[]
-  documentNames: string[]
+  documents: MeetingDocument[]
   source: MeetingSource
   capture: CaptureSettings
   /** true = « Enregistrer comme planifiée » (pas de capture tout de suite). */

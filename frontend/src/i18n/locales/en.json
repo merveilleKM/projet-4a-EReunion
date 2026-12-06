@@ -324,5 +324,107 @@
       "imported": "Import started: processing",
       "error": "The meeting could not be created"
     }
+  },
+  "ready": {
+    "loading": "Loading meeting",
+    "loadError": "The meeting could not be loaded.",
+    "notFound": {
+      "title": "Meeting not found",
+      "text": "This meeting does not exist or has been deleted.",
+      "back": "Back to meetings"
+    },
+    "breadcrumb": "Breadcrumb",
+    "expected_one": "{{count}} participant expected",
+    "expected_other": "{{count}} participants expected",
+    "agendaItems_one": "{{count}} agenda item",
+    "agendaItems_other": "{{count}} agenda items",
+    "scheduledAt": "Scheduled · {{time}}",
+    "cancel": "Cancel",
+    "editMeeting": "Edit meeting",
+    "start": "Start recording",
+    "startHint": "Click the button or press Space when the meeting starts. You can pause, mark a decision or add a note at any time.",
+    "startError": "Recording could not be started. Please try again.",
+    "audio": {
+      "title": "Audio check",
+      "status": {
+        "idle": "Microphone not tested",
+        "requesting": "Waiting for permission…",
+        "listening": "No sound detected yet",
+        "ok": "✓ Signal OK — we can hear you",
+        "denied": "Microphone unavailable",
+        "unsupported": "Test unavailable"
+      },
+      "help": {
+        "denied": "Allow microphone access in your browser, then run the test again.",
+        "unsupported": "This browser cannot access the microphone (the page must use https or localhost)."
+      },
+      "test": "Test microphone",
+      "stopTest": "Stop test",
+      "microphone": "Microphone",
+      "defaultMic": "Default microphone",
+      "micN": "Microphone {{n}}",
+      "level": "Input level",
+      "tip": "Tip: place the laptop in the middle of the table. In a hybrid meeting, choose “Both” to also capture remote speakers."
+    },
+    "options": {
+      "title": "Live transcription",
+      "spoken": "Spoken:",
+      "aiBadge": "AI",
+      "draft": {
+        "title": "Draft blocks live",
+        "text": "New block at each change of speaker or topic."
+      },
+      "figures": {
+        "title": "Check figures",
+        "text": "Amounts and % said aloud are compared to the reference files."
+      },
+      "abbreviations": {
+        "title": "Detect abbreviations",
+        "text": "Acronyms are underlined and added to the glossary."
+      },
+      "subtitles": {
+        "title": "Show live subtitles",
+        "text": "Large captions for participants who need them."
+      },
+      "aiNote": "Everything drafted by AI stays “To review” and is not counted until a person validates it."
+    },
+    "consent": {
+      "title": "Recording consent",
+      "text": "Tell participants the meeting is recorded and transcribed, and how long it is kept (GDPR).",
+      "check": "All participants have been informed",
+      "error": "Confirm that participants have been informed before starting the recording."
+    },
+    "participants": {
+      "title": "Expected participants ({{count}})",
+      "text": "Voices are matched to them during or after the meeting.",
+      "add": "Add",
+      "addLabel": "Add a participant",
+      "none": "Everyone in the directory is already invited.",
+      "empty": "No participants yet.",
+      "added": "{{name}} was added"
+    },
+    "agenda": {
+      "title": "Agenda",
+      "empty": "No agenda items."
+    },
+    "documents": {
+      "title": "Reference documents",
+      "empty": "No documents attached.",
+      "types": {
+        "excel": "Excel",
+        "pdf": "PDF",
+        "powerpoint": "PowerPoint",
+        "word": "Word",
+        "other": "File"
+      }
+    },
+    "edit": {
+      "title": "Edit meeting",
+      "text": "Changes are visible to all participants.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Meeting updated",
+      "error": "The change could not be saved"
+    }
   }
 }
