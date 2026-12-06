@@ -225,5 +225,104 @@
       "validated": "Validated",
       "failed": "Failed"
     }
+  },
+  "languages": {
+    "fr": "French",
+    "en": "English",
+    "es": "Spanish",
+    "de": "German"
+  },
+  "newMeeting": {
+    "stepOf": "Step {{step}} of {{total}}",
+    "stepsLabel": "Creation steps",
+    "steps": {
+      "details": {
+        "name": "Details",
+        "hint": "describe the meeting."
+      },
+      "participants": {
+        "name": "Participants",
+        "hint": "choose who is invited."
+      },
+      "documents": {
+        "name": "Documents",
+        "hint": "add reference documents."
+      },
+      "capture": {
+        "name": "Capture",
+        "hint": "choose how the meeting will be captured."
+      }
+    },
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "saveScheduled": "Save as scheduled",
+    "toAudioCheck": "Continue to audio check",
+    "startImport": "Import and process",
+    "details": {
+      "title": "Meeting title",
+      "titlePlaceholder": "E.g. Weekly steering committee",
+      "date": "Date",
+      "time": "Time",
+      "agenda": "Agenda",
+      "agendaHint": "One item per line (optional).",
+      "agendaPlaceholder": "Launch budget\nDelivery schedule"
+    },
+    "participants": {
+      "legend": "Who is attending?",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "search": "Search for a person",
+      "none": "No one found."
+    },
+    "documents": {
+      "intro": "Add documents useful for the meeting (optional). They can be linked to the minutes blocks.",
+      "add": "Add documents",
+      "formats": "PDF, Word, PowerPoint, Excel or text",
+      "remove": "Remove {{name}}"
+    },
+    "capture": {
+      "participants_one": "{{count}} participant",
+      "participants_other": "{{count}} participants",
+      "documents_one": "{{count}} reference document",
+      "documents_other": "{{count}} reference documents",
+      "edit": "Edit",
+      "question": "How will this meeting be captured?",
+      "live": {
+        "title": "Record live during the meeting",
+        "recommended": "Recommended",
+        "text": "Start the recording when the meeting begins. E-reunion transcribes, detects who is speaking and drafts the blocks while you talk."
+      },
+      "audio": {
+        "label": "Audio source",
+        "room": "Room microphone",
+        "app": "Meeting app audio",
+        "both": "Both",
+        "hint": "“Meeting app audio” captures the sound of a Teams, Zoom or Meet tab."
+      },
+      "spokenLanguage": "Spoken language",
+      "minutesLanguage": "Minutes language",
+      "ai": "Draft blocks live with AI",
+      "aiBadge": "You validate later",
+      "import": {
+        "title": "Import a recording",
+        "text": "The meeting already took place? Upload the audio or video file (MP4, MOV, WebM, MP3, WAV · max 2 GB). Processing starts automatically.",
+        "choose": "Choose a file",
+        "change": "Change file"
+      }
+    },
+    "errors": {
+      "title": "Enter a title.",
+      "date": "Choose a date.",
+      "time": "Choose a time.",
+      "participants": "Select at least one participant.",
+      "importFile": "Choose the file to import.",
+      "importSize": "The file is larger than 2 GB."
+    },
+    "done": {
+      "scheduled": "Meeting scheduled",
+      "imported": "Import started: processing",
+      "error": "The meeting could not be created"
+    }
   }
 }

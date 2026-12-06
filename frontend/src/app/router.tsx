@@ -3,6 +3,7 @@ import { AppLayout } from '@/components/layout/AppLayout'
 import DesignSystemPage from '@/pages/DesignSystemPage'
 import LoginPage from '@/pages/LoginPage'
 import MeetingsPage from '@/pages/meetings/MeetingsPage'
+import NewMeetingDialog from '@/pages/meetings/NewMeetingDialog'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { PlaceholderDialog, PlaceholderPage } from '@/pages/PlaceholderPage'
 import { RequireAuth, RequireRole } from './guards'
@@ -26,7 +27,7 @@ export const router = createBrowserRouter([
           {
             path: 'meetings', // 02
             element: <MeetingsPage />,
-            children: [{ path: 'new', element: <PlaceholderDialog pageKey="newMeeting" /> }], // 03
+            children: [{ path: 'new', element: <NewMeetingDialog /> }], // 03
           },
           { path: 'meetings/:id/ready', element: <PlaceholderPage pageKey="ready" /> }, // 04
           { path: 'meetings/:id/live', element: <PlaceholderPage pageKey="live" /> }, // 05

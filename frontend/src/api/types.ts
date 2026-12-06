@@ -51,4 +51,33 @@ export interface Meeting {
   /** Pendant l'enregistrement : blocs déjà rédigés et auteur du lancement. */
   blocksDrafted?: number
   startedBy?: string
+  /** Points de l'ordre du jour, documents de référence et réglages de capture (écran 03). */
+  agenda?: string[]
+  documentNames?: string[]
+  capture?: CaptureSettings
+}
+
+/** Source audio pour la capture en direct (écran 03, étape Capture). */
+export type AudioSource = 'room' | 'app' | 'both'
+
+export interface CaptureSettings {
+  audioSource: AudioSource
+  /** Langue parlée pendant la réunion et langue du compte rendu (codes ISO : fr, en…). */
+  spokenLanguage: string
+  minutesLanguage: string
+  /** L'IA rédige des blocs pendant l'enregistrement (à valider ensuite). */
+  aiDraft: boolean
+}
+
+/** Données saisies dans la modale « Nouvelle réunion ». */
+export interface NewMeetingInput {
+  title: string
+  startsAt: string
+  agenda: string[]
+  participants: Participant[]
+  documentNames: string[]
+  source: MeetingSource
+  capture: CaptureSettings
+  /** true = « Enregistrer comme planifiée » (pas de capture tout de suite). */
+  scheduleOnly: boolean
 }

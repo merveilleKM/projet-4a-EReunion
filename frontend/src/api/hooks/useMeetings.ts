@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { deleteMeeting, listMeetings } from '../meetings'
+import { createMeeting, deleteMeeting, listMeetings } from '../meetings'
 
 /**
  * Hooks TanStack Query pour les réunions. Les écrans n'appellent jamais l'API
@@ -11,11 +11,19 @@ export function useMeetings() {
   return useQuery({ queryKey: meetingsKey, queryFn: listMeetings })
 }
 
+export function useCreateMeeting() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: createMeeting,
+    // La liste est redemandée pour inclure la nouvelle réunion
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: meetingsKey }),
+  })
+}
+
 export function useDeleteMeeting() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: deleteMeeting,
-    // Après suppression, on redemande la liste pour l'afficher à jour
     onSuccess: () => queryClient.invalidateQueries({ queryKey: meetingsKey }),
   })
 }

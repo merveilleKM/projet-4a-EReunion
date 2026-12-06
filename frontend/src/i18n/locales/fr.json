@@ -225,5 +225,104 @@
       "validated": "Validée",
       "failed": "Échec"
     }
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "Anglais",
+    "es": "Espagnol",
+    "de": "Allemand"
+  },
+  "newMeeting": {
+    "stepOf": "Étape {{step}} sur {{total}}",
+    "stepsLabel": "Étapes de création",
+    "steps": {
+      "details": {
+        "name": "Détails",
+        "hint": "décrivez la réunion."
+      },
+      "participants": {
+        "name": "Participants",
+        "hint": "choisissez les personnes invitées."
+      },
+      "documents": {
+        "name": "Documents",
+        "hint": "ajoutez les documents de référence."
+      },
+      "capture": {
+        "name": "Capture",
+        "hint": "choisissez comment la réunion sera captée."
+      }
+    },
+    "cancel": "Annuler",
+    "back": "Retour",
+    "continue": "Continuer",
+    "saveScheduled": "Enregistrer comme planifiée",
+    "toAudioCheck": "Continuer vers le test audio",
+    "startImport": "Importer et lancer le traitement",
+    "details": {
+      "title": "Titre de la réunion",
+      "titlePlaceholder": "Ex. Comité de pilotage hebdomadaire",
+      "date": "Date",
+      "time": "Heure",
+      "agenda": "Ordre du jour",
+      "agendaHint": "Un point par ligne (facultatif).",
+      "agendaPlaceholder": "Budget de lancement\nPlanning des livraisons"
+    },
+    "participants": {
+      "legend": "Qui participe ?",
+      "selected_one": "{{count}} sélectionné",
+      "selected_other": "{{count}} sélectionnés",
+      "search": "Rechercher une personne",
+      "none": "Aucune personne trouvée."
+    },
+    "documents": {
+      "intro": "Ajoutez les documents utiles à la réunion (facultatif). Ils pourront être liés aux blocs du compte rendu.",
+      "add": "Ajouter des documents",
+      "formats": "PDF, Word, PowerPoint, Excel ou texte",
+      "remove": "Retirer {{name}}"
+    },
+    "capture": {
+      "participants_one": "{{count}} participant",
+      "participants_other": "{{count}} participants",
+      "documents_one": "{{count}} document de référence",
+      "documents_other": "{{count}} documents de référence",
+      "edit": "Modifier",
+      "question": "Comment cette réunion sera-t-elle captée ?",
+      "live": {
+        "title": "Enregistrer en direct pendant la réunion",
+        "recommended": "Recommandé",
+        "text": "Lancez l'enregistrement au début de la réunion. E-Réunion transcrit, détecte qui parle et rédige les blocs pendant que vous parlez."
+      },
+      "audio": {
+        "label": "Source audio",
+        "room": "Micro de la salle",
+        "app": "Audio de l'application",
+        "both": "Les deux",
+        "hint": "« Audio de l'application » capte le son d'un onglet Teams, Zoom ou Meet."
+      },
+      "spokenLanguage": "Langue parlée",
+      "minutesLanguage": "Langue du compte rendu",
+      "ai": "Rédiger les blocs en direct avec l'IA",
+      "aiBadge": "Vous validez ensuite",
+      "import": {
+        "title": "Importer un enregistrement",
+        "text": "La réunion a déjà eu lieu ? Envoyez le fichier audio ou vidéo (MP4, MOV, WebM, MP3, WAV · 2 Go max). Le traitement démarre automatiquement.",
+        "choose": "Choisir un fichier",
+        "change": "Changer de fichier"
+      }
+    },
+    "errors": {
+      "title": "Saisissez un titre.",
+      "date": "Choisissez une date.",
+      "time": "Choisissez une heure.",
+      "participants": "Sélectionnez au moins un participant.",
+      "importFile": "Choisissez le fichier à importer.",
+      "importSize": "Le fichier dépasse 2 Go."
+    },
+    "done": {
+      "scheduled": "Réunion planifiée",
+      "imported": "Import lancé : traitement en cours",
+      "error": "La réunion n'a pas pu être créée"
+    }
   }
 }
