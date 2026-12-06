@@ -16,18 +16,21 @@ export const SheetDescription = DialogPrimitive.Description
 
 interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
   closeLabel?: string
+  /** Côté d'apparition : droite (tiroir d'édition) ou gauche (menu mobile). */
+  side?: 'left' | 'right'
 }
 
 export const SheetContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   SheetContentProps
->(({ className, children, closeLabel = 'Close', ...props }, ref) => (
+>(({ className, children, closeLabel = 'Close', side = 'right', ...props }, ref) => (
   <DialogPrimitive.Portal>
     <DialogOverlay className="bg-text/20" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed inset-y-0 right-0 z-50 flex w-full max-w-[520px] flex-col border-l border-border bg-surface shadow-modal',
+        'fixed inset-y-0 z-50 flex w-full max-w-[520px] flex-col border-border bg-surface shadow-modal',
+        side === 'right' ? 'right-0 border-l' : 'left-0 border-r',
         className,
       )}
       {...props}
