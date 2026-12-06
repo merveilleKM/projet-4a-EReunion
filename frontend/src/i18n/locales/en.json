@@ -136,5 +136,94 @@
   "forbidden": {
     "title": "Restricted access",
     "text": "This page is restricted to administrators."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{n}}"
+  },
+  "meetings": {
+    "import": "Import recording",
+    "new": "New meeting",
+    "open": "Open",
+    "delete": "Delete",
+    "actionsFor": "Actions for \"{{title}}\"",
+    "agenda_one": "Agenda · {{count}} item",
+    "agenda_other": "Agenda · {{count}} items",
+    "loading": "Loading meetings",
+    "loadError": "Meetings could not be loaded.",
+    "retry": "Retry",
+    "showing_one": "Showing {{from}}–{{to}} of {{count}} meeting",
+    "showing_other": "Showing {{from}}–{{to}} of {{count}} meetings",
+    "deleted": "Meeting deleted",
+    "deleteFailed": "Deletion failed",
+    "deleteDialog": {
+      "title": "Delete this meeting?",
+      "text": "\"{{title}}\" will be deleted with its video, transcript and blocks. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "empty": {
+      "title": "No meetings",
+      "text": "No meeting matches these filters.",
+      "reset": "Reset filters"
+    },
+    "live": {
+      "label": "Recording in progress",
+      "title": "{{title}} is being recorded",
+      "details": "{{speakers}} speakers · {{blocks}} blocks drafted · started by {{by}}",
+      "open": "Open live view"
+    },
+    "filters": {
+      "text": "Filter by title or participant",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "period": "Period",
+      "periods": {
+        "all": "All dates",
+        "1m": "Last month",
+        "3m": "Last 3 months",
+        "6m": "Last 6 months",
+        "12m": "Last 12 months"
+      },
+      "source": "Source",
+      "allSources": "Live & imported"
+    },
+    "view": {
+      "label": "View",
+      "list": "List view",
+      "grid": "Grid view"
+    },
+    "columns": {
+      "meeting": "Meeting",
+      "date": "Date",
+      "duration": "Duration",
+      "participants": "Participants",
+      "source": "Source",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "source": {
+      "live": "Live recording",
+      "import": "Imported file"
+    },
+    "status": {
+      "recording": "Recording",
+      "scheduled": "Scheduled",
+      "finalizing": "Finalising · {{progress}}%",
+      "to_review_one": "To review · {{count}} block",
+      "to_review_other": "To review · {{count}} blocks",
+      "validated": "Validated",
+      "failed": "Failed"
+    },
+    "statusName": {
+      "recording": "Recording",
+      "scheduled": "Scheduled",
+      "finalizing": "Finalising",
+      "to_review": "To review",
+      "validated": "Validated",
+      "failed": "Failed"
+    }
   }
 }

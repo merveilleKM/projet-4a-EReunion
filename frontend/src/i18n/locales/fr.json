@@ -136,5 +136,94 @@
   "forbidden": {
     "title": "Accès réservé",
     "text": "Cette page est réservée aux administrateurs."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {{n}}"
+  },
+  "meetings": {
+    "import": "Importer un enregistrement",
+    "new": "Nouvelle réunion",
+    "open": "Ouvrir",
+    "delete": "Supprimer",
+    "actionsFor": "Actions pour « {{title}} »",
+    "agenda_one": "Ordre du jour · {{count}} point",
+    "agenda_other": "Ordre du jour · {{count}} points",
+    "loading": "Chargement des réunions",
+    "loadError": "Impossible de charger les réunions.",
+    "retry": "Réessayer",
+    "showing_one": "{{from}}–{{to}} sur {{count}} réunion",
+    "showing_other": "{{from}}–{{to}} sur {{count}} réunions",
+    "deleted": "Réunion supprimée",
+    "deleteFailed": "La suppression a échoué",
+    "deleteDialog": {
+      "title": "Supprimer la réunion ?",
+      "text": "« {{title}} » sera supprimée avec sa vidéo, sa transcription et ses blocs. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "empty": {
+      "title": "Aucune réunion",
+      "text": "Aucune réunion ne correspond à ces filtres.",
+      "reset": "Réinitialiser les filtres"
+    },
+    "live": {
+      "label": "Enregistrement en cours",
+      "title": "« {{title}} » est en cours d'enregistrement",
+      "details": "{{speakers}} intervenants · {{blocks}} blocs rédigés · lancé par {{by}}",
+      "open": "Ouvrir la vue en direct"
+    },
+    "filters": {
+      "text": "Filtrer par titre ou participant",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts",
+      "period": "Période",
+      "periods": {
+        "all": "Toutes les dates",
+        "1m": "Dernier mois",
+        "3m": "3 derniers mois",
+        "6m": "6 derniers mois",
+        "12m": "12 derniers mois"
+      },
+      "source": "Source",
+      "allSources": "Direct et importées"
+    },
+    "view": {
+      "label": "Affichage",
+      "list": "Vue liste",
+      "grid": "Vue grille"
+    },
+    "columns": {
+      "meeting": "Réunion",
+      "date": "Date",
+      "duration": "Durée",
+      "participants": "Participants",
+      "source": "Source",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "source": {
+      "live": "Enregistrement direct",
+      "import": "Fichier importé"
+    },
+    "status": {
+      "recording": "Enregistrement",
+      "scheduled": "Planifiée",
+      "finalizing": "Finalisation · {{progress}} %",
+      "to_review_one": "À relire · {{count}} bloc",
+      "to_review_other": "À relire · {{count}} blocs",
+      "validated": "Validée",
+      "failed": "Échec"
+    },
+    "statusName": {
+      "recording": "En cours d'enregistrement",
+      "scheduled": "Planifiée",
+      "finalizing": "En finalisation",
+      "to_review": "À relire",
+      "validated": "Validée",
+      "failed": "Échec"
+    }
   }
 }
