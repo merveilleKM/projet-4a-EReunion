@@ -32,27 +32,101 @@
     "notifications": "Notifications"
   },
   "pages": {
-    "login": { "title": "Sign in", "uc": "Authentication and roles (E1)" },
-    "meetings": { "title": "Meetings", "description": "Record a meeting live, or import an existing recording.", "uc": "UC1" },
-    "newMeeting": { "title": "New meeting", "uc": "UC1, triggers UC10" },
-    "ready": { "title": "Ready to record", "uc": "UC1 (live capture)" },
-    "live": { "title": "Live meeting", "uc": "UC1 + UC10" },
-    "finalizing": { "title": "Finalizing", "uc": "UC10" },
-    "review": { "title": "Meeting review", "uc": "UC2, UC8" },
-    "editBlock": { "title": "Edit block", "uc": "UC2, UC4" },
-    "assignSpeaker": { "title": "Assign speaker", "uc": "UC3" },
-    "search": { "title": "Search", "uc": "UC5" },
-    "syntheses": { "title": "Syntheses", "uc": "UC7" },
-    "actions": { "title": "Actions & decisions", "uc": "UC6" },
-    "dashboard": { "title": "Dashboard", "uc": "UC7" },
-    "users": { "title": "Users", "uc": "UC9" },
-    "glossary": { "title": "Glossary", "uc": "Abbreviation glossary" },
-    "settings": { "title": "Settings", "uc": "Cross-cutting (language, GDPR)" }
+    "login": {
+      "title": "Sign in",
+      "uc": "Authentication and roles (E1)"
+    },
+    "meetings": {
+      "title": "Meetings",
+      "description": "Record a meeting live, or import an existing recording.",
+      "uc": "UC1"
+    },
+    "newMeeting": {
+      "title": "New meeting",
+      "uc": "UC1, triggers UC10"
+    },
+    "ready": {
+      "title": "Ready to record",
+      "uc": "UC1 (live capture)"
+    },
+    "live": {
+      "title": "Live meeting",
+      "uc": "UC1 + UC10"
+    },
+    "finalizing": {
+      "title": "Finalizing",
+      "uc": "UC10"
+    },
+    "review": {
+      "title": "Meeting review",
+      "uc": "UC2, UC8"
+    },
+    "editBlock": {
+      "title": "Edit block",
+      "uc": "UC2, UC4"
+    },
+    "assignSpeaker": {
+      "title": "Assign speaker",
+      "uc": "UC3"
+    },
+    "search": {
+      "title": "Search",
+      "uc": "UC5"
+    },
+    "syntheses": {
+      "title": "Syntheses",
+      "uc": "UC7"
+    },
+    "actions": {
+      "title": "Actions & decisions",
+      "uc": "UC6"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "uc": "UC7"
+    },
+    "users": {
+      "title": "Users",
+      "uc": "UC9"
+    },
+    "glossary": {
+      "title": "Glossary",
+      "uc": "Abbreviation glossary"
+    },
+    "settings": {
+      "title": "Settings",
+      "uc": "Cross-cutting (language, GDPR)"
+    }
   },
   "login": {
-    "demo": "Demo sign-in (temporary)",
-    "asAdmin": "Enter as admin",
-    "asEditor": "Enter as editor"
+    "title": "Sign in",
+    "subtitle": "Welcome back. Use your work account.",
+    "email": "Email",
+    "emailPlaceholder": "name@company.com",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "forgotHelp": "Contact your administrator to reset your password.",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "Incorrect email or password.",
+      "unknown": "Sign-in failed. Please try again."
+    },
+    "demo": "Demo: olivier.mogonel@videosynthese.com (admin) or alice.dupont@videosynthese.com (editor), password \"demo\".",
+    "hero": {
+      "title": "Turn every meeting into structured, searchable minutes — live.",
+      "text": "Start the recording when the meeting begins: E-reunion transcribes, recognises who is speaking and builds the minutes block by block while you talk.",
+      "feature1": "Live transcription and blocks while you talk",
+      "feature2": "Speakers detected, named in one click",
+      "feature3": "AI proposes, you validate — nothing counts until you do"
+    },
+    "footer": "VideoSynthese · E-reunion © 2026"
   },
   "notFound": {
     "title": "Page not found",
@@ -62,5 +136,295 @@
   "forbidden": {
     "title": "Restricted access",
     "text": "This page is restricted to administrators."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{n}}"
+  },
+  "meetings": {
+    "import": "Import recording",
+    "new": "New meeting",
+    "open": "Open",
+    "delete": "Delete",
+    "actionsFor": "Actions for \"{{title}}\"",
+    "agenda_one": "Agenda · {{count}} item",
+    "agenda_other": "Agenda · {{count}} items",
+    "loading": "Loading meetings",
+    "loadError": "Meetings could not be loaded.",
+    "retry": "Retry",
+    "showing_one": "Showing {{from}}–{{to}} of {{count}} meeting",
+    "showing_other": "Showing {{from}}–{{to}} of {{count}} meetings",
+    "deleted": "Meeting deleted",
+    "deleteFailed": "Deletion failed",
+    "deleteDialog": {
+      "title": "Delete this meeting?",
+      "text": "\"{{title}}\" will be deleted with its video, transcript and blocks. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "empty": {
+      "title": "No meetings",
+      "text": "No meeting matches these filters.",
+      "reset": "Reset filters"
+    },
+    "live": {
+      "label": "Recording in progress",
+      "title": "{{title}} is being recorded",
+      "details": "{{speakers}} speakers · {{blocks}} blocks drafted · started by {{by}}",
+      "open": "Open live view"
+    },
+    "filters": {
+      "text": "Filter by title or participant",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "period": "Period",
+      "periods": {
+        "all": "All dates",
+        "1m": "Last month",
+        "3m": "Last 3 months",
+        "6m": "Last 6 months",
+        "12m": "Last 12 months"
+      },
+      "source": "Source",
+      "allSources": "Live & imported"
+    },
+    "view": {
+      "label": "View",
+      "list": "List view",
+      "grid": "Grid view"
+    },
+    "columns": {
+      "meeting": "Meeting",
+      "date": "Date",
+      "duration": "Duration",
+      "participants": "Participants",
+      "source": "Source",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "source": {
+      "live": "Live recording",
+      "import": "Imported file"
+    },
+    "status": {
+      "recording": "Recording",
+      "scheduled": "Scheduled",
+      "finalizing": "Finalising · {{progress}}%",
+      "to_review_one": "To review · {{count}} block",
+      "to_review_other": "To review · {{count}} blocks",
+      "validated": "Validated",
+      "failed": "Failed"
+    },
+    "statusName": {
+      "recording": "Recording",
+      "scheduled": "Scheduled",
+      "finalizing": "Finalising",
+      "to_review": "To review",
+      "validated": "Validated",
+      "failed": "Failed"
+    }
+  },
+  "languages": {
+    "fr": "French",
+    "en": "English",
+    "es": "Spanish",
+    "de": "German"
+  },
+  "newMeeting": {
+    "stepOf": "Step {{step}} of {{total}}",
+    "stepsLabel": "Creation steps",
+    "steps": {
+      "details": {
+        "name": "Details",
+        "hint": "describe the meeting."
+      },
+      "participants": {
+        "name": "Participants",
+        "hint": "choose who is invited."
+      },
+      "documents": {
+        "name": "Documents",
+        "hint": "add reference documents."
+      },
+      "capture": {
+        "name": "Capture",
+        "hint": "choose how the meeting will be captured."
+      }
+    },
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "saveScheduled": "Save as scheduled",
+    "toAudioCheck": "Continue to audio check",
+    "startImport": "Import and process",
+    "details": {
+      "title": "Meeting title",
+      "titlePlaceholder": "E.g. Weekly steering committee",
+      "date": "Date",
+      "time": "Time",
+      "agenda": "Agenda",
+      "agendaHint": "One item per line (optional).",
+      "agendaPlaceholder": "Launch budget\nDelivery schedule"
+    },
+    "participants": {
+      "legend": "Who is attending?",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "search": "Search for a person",
+      "none": "No one found."
+    },
+    "documents": {
+      "intro": "Add documents useful for the meeting (optional). They can be linked to the minutes blocks.",
+      "add": "Add documents",
+      "formats": "PDF, Word, PowerPoint, Excel or text",
+      "remove": "Remove {{name}}"
+    },
+    "capture": {
+      "participants_one": "{{count}} participant",
+      "participants_other": "{{count}} participants",
+      "documents_one": "{{count}} reference document",
+      "documents_other": "{{count}} reference documents",
+      "edit": "Edit",
+      "question": "How will this meeting be captured?",
+      "live": {
+        "title": "Record live during the meeting",
+        "recommended": "Recommended",
+        "text": "Start the recording when the meeting begins. E-reunion transcribes, detects who is speaking and drafts the blocks while you talk."
+      },
+      "audio": {
+        "label": "Audio source",
+        "room": "Room microphone",
+        "app": "Meeting app audio",
+        "both": "Both",
+        "hint": "“Meeting app audio” captures the sound of a Teams, Zoom or Meet tab."
+      },
+      "spokenLanguage": "Spoken language",
+      "minutesLanguage": "Minutes language",
+      "ai": "Draft blocks live with AI",
+      "aiBadge": "You validate later",
+      "import": {
+        "title": "Import a recording",
+        "text": "The meeting already took place? Upload the audio or video file (MP4, MOV, WebM, MP3, WAV · max 2 GB). Processing starts automatically.",
+        "choose": "Choose a file",
+        "change": "Change file"
+      }
+    },
+    "errors": {
+      "title": "Enter a title.",
+      "date": "Choose a date.",
+      "time": "Choose a time.",
+      "participants": "Select at least one participant.",
+      "importFile": "Choose the file to import.",
+      "importSize": "The file is larger than 2 GB."
+    },
+    "done": {
+      "scheduled": "Meeting scheduled",
+      "imported": "Import started: processing",
+      "error": "The meeting could not be created"
+    }
+  },
+  "ready": {
+    "loading": "Loading meeting",
+    "loadError": "The meeting could not be loaded.",
+    "notFound": {
+      "title": "Meeting not found",
+      "text": "This meeting does not exist or has been deleted.",
+      "back": "Back to meetings"
+    },
+    "breadcrumb": "Breadcrumb",
+    "expected_one": "{{count}} participant expected",
+    "expected_other": "{{count}} participants expected",
+    "agendaItems_one": "{{count}} agenda item",
+    "agendaItems_other": "{{count}} agenda items",
+    "scheduledAt": "Scheduled · {{time}}",
+    "cancel": "Cancel",
+    "editMeeting": "Edit meeting",
+    "start": "Start recording",
+    "startHint": "Click the button or press Space when the meeting starts. You can pause, mark a decision or add a note at any time.",
+    "startError": "Recording could not be started. Please try again.",
+    "audio": {
+      "title": "Audio check",
+      "status": {
+        "idle": "Microphone not tested",
+        "requesting": "Waiting for permission…",
+        "listening": "No sound detected yet",
+        "ok": "✓ Signal OK — we can hear you",
+        "denied": "Microphone unavailable",
+        "unsupported": "Test unavailable"
+      },
+      "help": {
+        "denied": "Allow microphone access in your browser, then run the test again.",
+        "unsupported": "This browser cannot access the microphone (the page must use https or localhost)."
+      },
+      "test": "Test microphone",
+      "stopTest": "Stop test",
+      "microphone": "Microphone",
+      "defaultMic": "Default microphone",
+      "micN": "Microphone {{n}}",
+      "level": "Input level",
+      "tip": "Tip: place the laptop in the middle of the table. In a hybrid meeting, choose “Both” to also capture remote speakers."
+    },
+    "options": {
+      "title": "Live transcription",
+      "spoken": "Spoken:",
+      "aiBadge": "AI",
+      "draft": {
+        "title": "Draft blocks live",
+        "text": "New block at each change of speaker or topic."
+      },
+      "figures": {
+        "title": "Check figures",
+        "text": "Amounts and % said aloud are compared to the reference files."
+      },
+      "abbreviations": {
+        "title": "Detect abbreviations",
+        "text": "Acronyms are underlined and added to the glossary."
+      },
+      "subtitles": {
+        "title": "Show live subtitles",
+        "text": "Large captions for participants who need them."
+      },
+      "aiNote": "Everything drafted by AI stays “To review” and is not counted until a person validates it."
+    },
+    "consent": {
+      "title": "Recording consent",
+      "text": "Tell participants the meeting is recorded and transcribed, and how long it is kept (GDPR).",
+      "check": "All participants have been informed",
+      "error": "Confirm that participants have been informed before starting the recording."
+    },
+    "participants": {
+      "title": "Expected participants ({{count}})",
+      "text": "Voices are matched to them during or after the meeting.",
+      "add": "Add",
+      "addLabel": "Add a participant",
+      "none": "Everyone in the directory is already invited.",
+      "empty": "No participants yet.",
+      "added": "{{name}} was added"
+    },
+    "agenda": {
+      "title": "Agenda",
+      "empty": "No agenda items."
+    },
+    "documents": {
+      "title": "Reference documents",
+      "empty": "No documents attached.",
+      "types": {
+        "excel": "Excel",
+        "pdf": "PDF",
+        "powerpoint": "PowerPoint",
+        "word": "Word",
+        "other": "File"
+      }
+    },
+    "edit": {
+      "title": "Edit meeting",
+      "text": "Changes are visible to all participants.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Meeting updated",
+      "error": "The change could not be saved"
+    }
   }
 }
