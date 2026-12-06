@@ -1,0 +1,66 @@
+{
+  "common": {
+    "appName": "E-reunion",
+    "close": "Close",
+    "skipToContent": "Skip to content",
+    "comingSoon": "Screen under development",
+    "useCase": "Use case"
+  },
+  "roles": {
+    "admin": "Admin",
+    "redacteur": "Editor"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "openMenu": "Open menu",
+    "startRecording": "Start recording",
+    "meetings": "Meetings",
+    "search": "Search",
+    "actions": "Actions",
+    "syntheses": "Syntheses",
+    "dashboard": "Dashboard",
+    "administration": "Administration",
+    "users": "Users",
+    "glossary": "Glossary",
+    "settings": "Settings",
+    "logout": "Log out"
+  },
+  "topbar": {
+    "searchLabel": "Global search",
+    "searchPlaceholder": "Search meetings, speakers, notions…",
+    "language": "Language",
+    "notifications": "Notifications"
+  },
+  "pages": {
+    "login": { "title": "Sign in", "uc": "Authentication and roles (E1)" },
+    "meetings": { "title": "Meetings", "description": "Record a meeting live, or import an existing recording.", "uc": "UC1" },
+    "newMeeting": { "title": "New meeting", "uc": "UC1, triggers UC10" },
+    "ready": { "title": "Ready to record", "uc": "UC1 (live capture)" },
+    "live": { "title": "Live meeting", "uc": "UC1 + UC10" },
+    "finalizing": { "title": "Finalizing", "uc": "UC10" },
+    "review": { "title": "Meeting review", "uc": "UC2, UC8" },
+    "editBlock": { "title": "Edit block", "uc": "UC2, UC4" },
+    "assignSpeaker": { "title": "Assign speaker", "uc": "UC3" },
+    "search": { "title": "Search", "uc": "UC5" },
+    "syntheses": { "title": "Syntheses", "uc": "UC7" },
+    "actions": { "title": "Actions & decisions", "uc": "UC6" },
+    "dashboard": { "title": "Dashboard", "uc": "UC7" },
+    "users": { "title": "Users", "uc": "UC9" },
+    "glossary": { "title": "Glossary", "uc": "Abbreviation glossary" },
+    "settings": { "title": "Settings", "uc": "Cross-cutting (language, GDPR)" }
+  },
+  "login": {
+    "demo": "Demo sign-in (temporary)",
+    "asAdmin": "Enter as admin",
+    "asEditor": "Enter as editor"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "back": "Back to meetings"
+  },
+  "forbidden": {
+    "title": "Restricted access",
+    "text": "This page is restricted to administrators."
+  }
+}
