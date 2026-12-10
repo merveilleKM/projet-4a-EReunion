@@ -1,6 +1,3 @@
-# Version de typescript utilise
-npm install -D typescript@5.9
-
 # projet-4a---EReunion-
 
 Application web de suivi de réunion à partir de vidéos (projet 4A, Polytech Dijon).
@@ -23,10 +20,17 @@ docker compose up --build
 
 Sous Linux ou macOS, remplacer `Copy-Item .env.example .env` par `cp .env.example .env`.
 
+## Premier lancement
+
+Après `docker compose up --build`, ouvrir http://localhost:5173 et se connecter avec le compte administrateur
+défini dans `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`, par défaut `admin@ereunion.fr` / `admin1234`).
+**Changer ce mot de passe hors développement.** L'administrateur crée les autres comptes via `POST /api/users` (Swagger).
+
 ## Adresses utiles
 
 | Service | Adresse |
 |---|---|
+| **Application (frontend)** | http://localhost:5173 |
 | API (état de santé) | http://localhost:8000/health |
 | Documentation de l'API (Swagger) | http://localhost:8000/docs |
 | Base de données PostgreSQL | `localhost:5432` |

@@ -26,5 +26,16 @@ services:
     ports:
       - "8000:8000"
 
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - ./frontend/src:/app/src
+    ports:
+      - "5173:5173"
+
 volumes:
   db_data:

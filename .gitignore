@@ -1,6 +1,10 @@
-  .env
-  .venv/
-  __pycache__/
-  *.pyc
-  storage/*
-  !storage/.gitkeep
+.env
+.venv/
+venv
+__pycache__/
+*.pyc
+*.db
+node_modules/
+dist/
+storage/*
+!storage/.gitkeep
