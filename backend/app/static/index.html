@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Réunion - page de test</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1c2230; --muted:#667085; --line:#d9dde5; --accent:#1f3864; --ok:#1a7f4b; --warn:#b54708; --err:#b42318; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171f; --card:#1d222d; --text:#e8eaf0; --muted:#9aa3b5; --line:#33394a; --accent:#7aa2f7; --ok:#4ade80; --warn:#fbbf24; --err:#f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+  header { background:var(--accent); color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; }
+  header .who { font-size:13px; }
+  header button { margin-left:8px; }
+  main { max-width:1200px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+  .cols { display:grid; grid-template-columns: 300px 1fr; gap:16px; align-items:start; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .card h2 { font-size:14px; margin:0 0 10px; }
+  .card h3 { font-size:13px; margin:14px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input, select, textarea { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+  textarea { min-height:60px; resize:vertical; }
+  button { padding:7px 12px; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:6px; cursor:pointer; }
+  button.secondary { background:transparent; color:var(--accent); }
+  button.danger { background:transparent; color:var(--err); border-color:var(--err); }
+  button.small { padding:3px 8px; font-size:12px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; align-items:end; flex-wrap:wrap; }
+  .row > * { flex:1; min-width:90px; }
+  .row > button { flex:0 0 auto; }
+  ul { list-style:none; margin:0; padding:0; }
+  .meeting { padding:8px; border:1px solid var(--line); border-radius:6px; margin-bottom:6px; cursor:pointer; }
+  .meeting:hover { border-color:var(--accent); }
+  .meeting.active { border-color:var(--accent); background:rgba(31,56,100,.08); }
+  .meeting small { color:var(--muted); display:block; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:12px; display:inline-flex; gap:6px; align-items:center; }
+  .chip button { padding:0 4px; border:none; background:none; color:var(--err); }
+  .work { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:16px; }
+  @media (max-width: 1000px) { .work { grid-template-columns: 1fr; } }
+  video { width:100%; background:#000; border-radius:6px; max-height:340px; }
+  .block { border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:6px; padding:8px; margin-bottom:8px; cursor:pointer; }
+  .block.validated { border-left-color: var(--ok); }
+  .block:hover { background:rgba(127,127,127,.08); }
+  .block .meta { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:12px; flex-wrap:wrap; }
+  .block .tc { font-weight:bold; color:var(--accent); }
+  .block .actions { margin-top:6px; display:flex; gap:6px; }
+  .muted { color:var(--muted); }
+  .hidden { display:none !important; }
+  #log { font-family: Consolas, monospace; font-size:12px; max-height:140px; overflow:auto; white-space:pre-wrap; }
+  .ok { color:var(--ok); } .err { color:var(--err); }
+  .banner { padding:8px 12px; border-radius:6px; background:rgba(181,71,8,.12); color:var(--warn); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>E-Réunion · page de test de l'API</h1>
+  <div class="who">
+    <span id="whoami">Non connecté</span>
+    <button id="btn-logout" class="secondary small hidden" style="color:#fff;border-color:#fff">Se déconnecter</button>
+  </div>
+</header>
+
+<main>
+  <div class="banner">Page provisoire servie par le backend pour tester l'API avant l'arrivée du vrai frontend. Swagger : <a href="/docs" style="color:inherit">/docs</a></div>
+
+  <!-- Connexion -->
+  <section class="card" id="login-card">
+    <h2>Connexion</h2>
+    <div class="row">
+      <div><label for="email">E-mail</label><input id="email" value="admin@ereunion.local" autocomplete="username"></div>
+      <div><label for="password">Mot de passe</label><input id="password" type="password" value="admin123" autocomplete="current-password"></div>
+      <button id="btn-login">Se connecter</button>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="cols">
+      <!-- Colonne gauche -->
+      <div style="display:grid; gap:16px;">
+        <section class="card">
+          <h2>Réunions</h2>
+          <ul id="meetings"></ul>
+          <h3>Nouvelle réunion</h3>
+          <label for="m-title">Titre</label><input id="m-title" placeholder="Point budget">
+          <label for="m-date">Date</label><input id="m-date" type="date">
+          <label for="m-agenda">Ordre du jour</label><textarea id="m-agenda"></textarea>
+          <p><button id="btn-create-meeting">Créer la réunion</button></p>
+        </section>
+
+        <section class="card hidden" id="admin-card">
+          <h2>Utilisateurs (admin)</h2>
+          <ul id="users"></ul>
+          <h3>Nouvel utilisateur</h3>
+          <label for="u-email">E-mail</label><input id="u-email">
+          <label for="u-name">Nom</label><input id="u-name">
+          <label for="u-pass">Mot de passe (6 caractères min.)</label><input id="u-pass" type="password">
+          <label for="u-role">Rôle</label>
+          <select id="u-role"><option value="editor">Rédacteur (editor)</option><option value="admin">Administrateur (admin)</option></select>
+          <p><button id="btn-create-user">Créer l'utilisateur</button></p>
+        </section>
+      </div>
+
+      <!-- Colonne droite -->
+      <section class="card" id="detail">
+        <p class="muted">Sélectionne ou crée une réunion.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Journal des appels</h2>
+    <div id="log"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+let token = sessionStorage.getItem("token") || "";
+let me = null, meetings = [], current = null, blocks = [], themes = [];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const fmt = (sec) => { sec = Math.max(0, Math.floor(sec)); return String(Math.floor(sec/60)).padStart(2,"0") + ":" + String(sec%60).padStart(2,"0"); };
+
+function log(method, path, status, note) {
+  const line = document.createElement("div");
+  line.className = status >= 200 && status < 300 ? "ok" : "err";
+  line.textContent = new Date().toLocaleTimeString() + "  " + method + " " + path + " → " + status + (note ? "  " + note : "");
+  $("log").prepend(line);
+}
+
+async function api(method, path, body, isForm) {
+  const headers = {};
+  if (token) headers["Authorization"] = "Bearer " + token;
+  let payload;
+  if (body !== undefined) {
+    if (isForm) payload = body;
+    else { headers["Content-Type"] = "application/json"; payload = JSON.stringify(body); }
+  }
+  const res = await fetch(path, { method, headers, body: payload });
+  let data = null;
+  if (res.status !== 204) { try { data = await res.json(); } catch (e) { data = null; } }
+  let note = "";
+  if (!res.ok) {
+    const d = data?.detail;
+    note = typeof d === "string" ? d
+      : Array.isArray(d) ? d.map((x) => (x.loc ? x.loc.slice(1).join(".") + " : " : "") + String(x.msg).replace(/^Value error, /, "")).join(" ; ")
+      : "";
+  }
+  log(method, path, res.status, note);
+  if (res.status === 401 && token) { logout(); }
+  if (!res.ok) throw new Error(note || ("HTTP " + res.status));
+  return data;
+}
+
+function guard(fn) {
+  return async (...args) => { try { await fn(...args); } catch (e) { alert(e.message); } };
+}
+
+// ---------- Auth ----------
+async function login() {
+  const form = new URLSearchParams();
+  form.set("username", $("email").value);
+  form.set("password", $("password").value);
+  const res = await fetch("/auth/login", { method: "POST", body: form });
+  const data = await res.json().catch(() => ({}));
+  log("POST", "/auth/login", res.status, res.ok ? "" : (data.detail || ""));
+  if (!res.ok) throw new Error(data.detail || "Connexion impossible");
+  token = data.access_token;
+  sessionStorage.setItem("token", token);
+  await start();
+}
+
+function logout() {
+  token = ""; sessionStorage.removeItem("token");
+  me = null; current = null;
+  $("app").classList.add("hidden"); $("login-card").classList.remove("hidden");
+  $("btn-logout").classList.add("hidden"); $("whoami").textContent = "Non connecté";
+}
+
+async function start() {
+  me = await api("GET", "/auth/me");
+  $("whoami").textContent = (me.full_name || me.email) + " · " + me.role;
+  $("btn-logout").classList.remove("hidden");
+  $("login-card").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("admin-card").classList.toggle("hidden", me.role !== "admin");
+  if (!$("m-date").value) $("m-date").value = new Date().toISOString().slice(0, 10);
+  await loadThemes();
+  await loadMeetings();
+  if (me.role === "admin") await loadUsers();
+}
+
+// ---------- Utilisateurs ----------
+async function loadUsers() {
+  const users = await api("GET", "/users");
+  $("users").innerHTML = users.map((u) =>
+    `<li style="padding:4px 0">${esc(u.email)} <span class="muted">· ${esc(u.role)}${u.is_active ? "" : " · désactivé"}</span></li>`).join("");
+}
+async function createUser() {
+  await api("POST", "/users", { email: $("u-email").value, full_name: $("u-name").value, password: $("u-pass").value, role: $("u-role").value });
+  $("u-email").value = $("u-name").value = $("u-pass").value = "";
+  await loadUsers();
+}
+
+// ---------- Réunions ----------
+async function loadMeetings() {
+  meetings = await api("GET", "/meetings");
+  $("meetings").innerHTML = meetings.map((m) =>
+    `<li class="meeting ${current && current.id === m.id ? "active" : ""}" data-id="${m.id}">
+       <strong>${esc(m.title)}</strong><small>${esc(m.meeting_date)}${m.has_video ? " · vidéo" : ""}</small></li>`).join("")
+    || '<li class="muted">Aucune réunion.</li>';
+  document.querySelectorAll(".meeting").forEach((el) => el.onclick = guard(() => openMeeting(Number(el.dataset.id))));
+}
+async function createMeeting() {
+  const m = await api("POST", "/meetings", { title: $("m-title").value, meeting_date: $("m-date").value, agenda: $("m-agenda").value });
+  $("m-title").value = ""; $("m-agenda").value = "";
+  await loadMeetings();
+  await openMeeting(m.id);
+}
+async function loadThemes() { themes = await api("GET", "/themes"); }
+
+async function openMeeting(id) {
+  current = await api("GET", "/meetings/" + id);
+  blocks = await api("GET", `/meetings/${id}/blocks`);
+  renderDetail();
+  await loadMeetings();
+}
+
+// ---------- Détail d'une réunion ----------
+function renderDetail() {
+  const m = current;
+  const videoUrl = `/meetings/${m.id}/video?token=${encodeURIComponent(token)}`;
+  $("detail").innerHTML = `
+    <h2>${esc(m.title)} <span class="muted">· ${esc(m.meeting_date)}</span></h2>
+    ${m.agenda ? `<p class="muted" style="white-space:pre-wrap">${esc(m.agenda)}</p>` : ""}
+
+    <h3>Participants</h3>
+    <div class="chips" id="participants">${m.participants.map((p) =>
+      `<span class="chip">${esc(p.name)}${p.role ? ` <span class="muted">(${esc(p.role)})</span>` : ""}
+       <button data-del-participant="${p.id}" title="Retirer">×</button></span>`).join("") || '<span class="muted">Aucun participant.</span>'}</div>
+    <div class="row" style="margin-top:8px">
+      <div><label for="p-name">Nom</label><input id="p-name" placeholder="Alice Dupont"></div>
+      <div><label for="p-role">Fonction</label><input id="p-role" placeholder="Responsable marketing"></div>
+      <button id="btn-add-participant" class="secondary">Ajouter</button>
+    </div>
+
+    <div class="work" style="margin-top:14px">
+      <div>
+        <h3>Vidéo</h3>
+        ${m.has_video
+          ? `<video id="video" controls preload="metadata" src="${videoUrl}"></video><p class="muted">${esc(m.video_filename)}</p>`
+          : `<p class="muted">Aucune vidéo téléversée.</p>`}
+        <label for="video-file">${m.has_video ? "Remplacer la vidéo" : "Téléverser une vidéo"} (mp4, webm, mov, mkv, ogg)</label>
+        <div class="row"><input id="video-file" type="file" accept="video/*"><button id="btn-upload" class="secondary">Envoyer</button></div>
+        <p id="upload-status" class="muted"></p>
+        ${me.role === "admin" ? `<p><button id="btn-delete-meeting" class="danger small">Supprimer la réunion</button></p>` : ""}
+
+        <h3>+ Bloc</h3>
+        <div class="row">
+          <div><label for="b-start">Début (s)</label><input id="b-start" type="number" min="0" step="0.1" value="0"></div>
+          <button id="btn-start-now" class="secondary small" title="Prendre le temps actuel de la vidéo">⏱ début</button>
+          <div><label for="b-end">Fin (s)</label><input id="b-end" type="number" min="0" step="0.1" value="10"></div>
+          <button id="btn-end-now" class="secondary small" title="Prendre le temps actuel de la vidéo">⏱ fin</button>
+        </div>
+        <div class="row">
+          <div><label for="b-part">Intervenant</label>
+            <select id="b-part"><option value="">(aucun)</option>${m.participants.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div>
+          <div><label for="b-theme">Thème</label>
+            <select id="b-theme"><option value="">(aucun)</option>${themes.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></div>
+        </div>
+        <div class="row">
+          <div><label for="b-newtheme">Nouveau thème</label><input id="b-newtheme" placeholder="Budget"></div>
+          <button id="btn-add-theme" class="secondary small">Créer</button>
+        </div>
+        <label for="b-text">Texte</label><textarea id="b-text" placeholder="Résumé de l'intervention"></textarea>
+        <p><button id="btn-add-block">Ajouter le bloc</button></p>
+      </div>
+
+      <div>
+        <h3>Blocs <span class="muted" id="blocks-count"></span></h3>
+        <div class="row">
+          <div><label for="f-q">Recherche</label><input id="f-q" placeholder="mot-clé"></div>
+          <div><label for="f-part">Intervenant</label>
+            <select id="f-part"><option value="">(tous)</option>${m.participants.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div>
+          <div><label for="f-theme">Thème</label>
+            <select id="f-theme"><option value="">(tous)</option>${themes.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></div>
+        </div>
+        <div id="blocks" style="margin-top:10px"></div>
+      </div>
+    </div>`;
+
+  renderBlocks();
+
+  document.querySelectorAll("[data-del-participant]").forEach((b) => b.onclick = guard(async () => {
+    await api("DELETE", `/meetings/${m.id}/participants/${b.dataset.delParticipant}`);
+    await openMeeting(m.id);
+  }));
+  $("btn-add-participant").onclick = guard(async () => {
+    await api("POST", `/meetings/${m.id}/participants`, { name: $("p-name").value, role: $("p-role").value });
+    await openMeeting(m.id);
+  });
+  $("btn-upload").onclick = guard(uploadVideo);
+  if ($("btn-delete-meeting")) $("btn-delete-meeting").onclick = guard(async () => {
+    if (!confirm("Supprimer cette réunion, ses blocs et sa vidéo ?")) return;
+    await api("DELETE", "/meetings/" + m.id);
+    current = null; $("detail").innerHTML = '<p class="muted">Réunion supprimée.</p>';
+    await loadMeetings();
+  });
+  $("btn-start-now").onclick = () => { const v = $("video"); if (v) $("b-start").value = v.currentTime.toFixed(1); };
+  $("btn-end-now").onclick = () => { const v = $("video"); if (v) $("b-end").value = v.currentTime.toFixed(1); };
+  $("btn-add-theme").onclick = guard(async () => {
+    const t = await api("POST", "/themes", { name: $("b-newtheme").value });
+    await loadThemes(); renderDetail(); $("b-theme").value = t.id;
+  });
+  $("btn-add-block").onclick = guard(async () => {
+    await api("POST", `/meetings/${m.id}/blocks`, {
+      start_time: Number($("b-start").value), end_time: Number($("b-end").value), text: $("b-text").value,
+      participant_id: $("b-part").value ? Number($("b-part").value) : null,
+      theme_id: $("b-theme").value ? Number($("b-theme").value) : null,
+    });
+    const keepStart = $("b-end").value;
+    await reloadBlocks();
+    $("b-text").value = ""; $("b-start").value = keepStart; $("b-end").value = (Number(keepStart) + 10).toFixed(1);
+  });
+  ["f-q", "f-part", "f-theme"].forEach((id) => $(id).addEventListener(id === "f-q" ? "input" : "change", guard(reloadBlocks)));
+}
+
+async function uploadVideo() {
+  const f = $("video-file").files[0];
+  if (!f) { alert("Choisis un fichier vidéo."); return; }
+  const form = new FormData(); form.append("file", f);
+  $("upload-status").textContent = "Envoi en cours… (" + (f.size / 1048576).toFixed(1) + " Mo)";
+  try {
+    await api("POST", `/meetings/${current.id}/video`, form, true);
+    await openMeeting(current.id);
+  } catch (e) { $("upload-status").textContent = "Erreur : " + e.message; }
+}
+
+async function reloadBlocks() {
+  const p = new URLSearchParams();
+  if ($("f-q").value) p.set("q", $("f-q").value);
+  if ($("f-part").value) p.set("participant_id", $("f-part").value);
+  if ($("f-theme").value) p.set("theme_id", $("f-theme").value);
+  blocks = await api("GET", `/meetings/${current.id}/blocks` + (p.toString() ? "?" + p : ""));
+  renderBlocks();
+}
+
+function renderBlocks() {
+  $("blocks-count").textContent = "(" + blocks.length + ")";
+  $("blocks").innerHTML = blocks.map((b) => `
+    <div class="block ${b.status}" data-seek="${b.start_time}">
+      <div class="meta">
+        <span><span class="tc">${fmt(b.start_time)} → ${fmt(b.end_time)}</span> · ${esc(b.participant ? b.participant.name : "intervenant ?")}</span>
+        <span>${esc(b.theme ? b.theme.name : "sans thème")} · ${b.status === "validated" ? "validé" : "à relire"}</span>
+      </div>
+      <div style="white-space:pre-wrap;margin-top:4px">${esc(b.text) || '<span class="muted">(vide)</span>'}</div>
+      <div class="actions">
+        <button class="secondary small" data-toggle="${b.id}" data-status="${b.status}">${b.status === "validated" ? "Remettre à relire" : "Valider"}</button>
+        <button class="danger small" data-delete="${b.id}">Supprimer</button>
+      </div>
+    </div>`).join("") || '<p class="muted">Aucun bloc.</p>';
+
+  document.querySelectorAll("[data-seek]").forEach((el) => el.onclick = (ev) => {
+    if (ev.target.closest("button")) return;
+    const v = $("video");
+    if (v) { v.currentTime = Number(el.dataset.seek); v.play().catch(() => {}); }
+  });
+  document.querySelectorAll("[data-toggle]").forEach((b) => b.onclick = guard(async () => {
+    await api("PATCH", "/blocks/" + b.dataset.toggle, { status: b.dataset.status === "validated" ? "to_review" : "validated" });
+    await reloadBlocks();
+  }));
+  document.querySelectorAll("[data-delete]").forEach((b) => b.onclick = guard(async () => {
+    await api("DELETE", "/blocks/" + b.dataset.delete);
+    await reloadBlocks();
+  }));
+}
+
+// ---------- Démarrage ----------
+$("btn-login").onclick = guard(login);
+$("password").addEventListener("keydown", (e) => { if (e.key === "Enter") guard(login)(); });
+$("btn-logout").onclick = logout;
+$("btn-create-meeting").onclick = guard(createMeeting);
+$("btn-create-user").onclick = guard(createUser);
+if (token) guard(start)().catch(() => {});
+</script>
+</body>
+</html>
