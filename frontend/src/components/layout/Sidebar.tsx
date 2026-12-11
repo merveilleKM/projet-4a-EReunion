@@ -88,7 +88,7 @@ export function Sidebar({ onNavigate, className }: { onNavigate?: () => void; cl
       </div>
 
       {/* Rouge = enregistrement en direct (charte) */}
-      <Button asChild variant="record" className="w-full">
+      <Button asChild variant="record" className="w-full px-2">
         <Link to="/meetings/new" onClick={onNavigate}>
           <Mic aria-hidden />
           {t('nav.startRecording')}
@@ -120,11 +120,19 @@ export function Sidebar({ onNavigate, className }: { onNavigate?: () => void; cl
 
       {user && (
         <div className="flex items-center gap-2.5 border-t border-border px-2 pb-1 pt-4">
-          <Avatar name={user.fullName} />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-body font-semibold text-text">{user.fullName}</span>
-            <span className="text-small text-text-muted">{t(`roles.${user.role}`)}</span>
-          </div>
+          {/* Le compte ouvre le profil (écran 15) ; la déconnexion reste un bouton à part */}
+          <Link
+            to="/settings#profile"
+            onClick={onNavigate}
+            title={t('nav.profile')}
+            className="-mx-1 flex min-w-0 flex-1 items-center gap-2.5 rounded-field p-1 transition-colors hover:bg-neutral-bg"
+          >
+            <Avatar name={user.fullName} src={user.photo} />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-body font-semibold text-text">{user.fullName}</span>
+              <span className="text-small text-text-muted">{t(`roles.${user.role}`)}</span>
+            </span>
+          </Link>
           <Button variant="ghost" size="icon-sm" onClick={handleLogout} aria-label={t('nav.logout')} className="text-text-muted">
             <LogOut aria-hidden />
           </Button>

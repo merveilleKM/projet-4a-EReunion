@@ -37,7 +37,10 @@ export function AppLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenMenu={() => setMenuOpen(true)} />
         <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto focus:outline-none">
-          <Outlet />
+          {/* Marges du Figma (28 px en haut, 32 px sur les côtés), communes à tous les écrans */}
+          <div className="px-4 py-7 md:px-8">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

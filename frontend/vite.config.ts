@@ -10,4 +10,16 @@ export default defineConfig({
     // "@/..." pointe vers src/ : évite les chemins relatifs du type ../../../
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  server: {
+    host: true,
+    port: 5173,
+    watch: { usePolling: true },
+    proxy: {
+      '/api': {
+        target: process.env.API_URL ?? 'http://localhost:8000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
 })

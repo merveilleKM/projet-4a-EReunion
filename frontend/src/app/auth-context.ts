@@ -4,8 +4,13 @@ import type { User } from '@/api/types'
 export interface AuthState {
   /** Utilisateur connecté, ou null si personne n'est connecté. */
   user: User | null
-  login: (user: User) => void
+  /** True pendant la vérification initiale du jeton JWT (/auth/me). */
+  isLoading: boolean
+  /** remember = true : la session survit à la fermeture du navigateur. */
+  login: (user: User, remember?: boolean) => void
   logout: () => void
+  /** Met à jour l'utilisateur connecté (ex. nom modifié dans l'écran Utilisateurs) sans changer de session. */
+  update: (user: User) => void
 }
 
 export const AuthContext = createContext<AuthState | null>(null)

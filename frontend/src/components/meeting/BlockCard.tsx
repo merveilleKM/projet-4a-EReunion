@@ -2,6 +2,7 @@ import { Link2, MessageSquare, Sparkles } from 'lucide-react'
 import type * as React from 'react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { AbbreviationText } from './AbbreviationText'
 import type { PaletteColor } from './colors'
 import { SpeakerChip } from './SpeakerChip'
 import { ThemeTag } from './ThemeTag'
@@ -26,6 +27,8 @@ export interface BlockCardProps {
   active?: boolean
   /** Libellés traduits des badges d'état. */
   labels: Record<BlockState, string>
+  /** Remplace le badge d'état (ex. « Décision marquée », « Note »). */
+  badge?: React.ReactNode
   onClick?: () => void
   className?: string
 }
@@ -46,6 +49,7 @@ export function BlockCard({
   state,
   active = false,
   labels,
+  badge,
   onClick,
   className,
 }: BlockCardProps) {
@@ -70,9 +74,11 @@ export function BlockCard({
         {theme && <ThemeTag label={theme.label} color={theme.color} className="ml-auto" />}
       </div>
 
-      <p className="text-body text-text">{text}</p>
+      <p className="text-body text-text">
+        <AbbreviationText text={text} focusable={!onClick} />
+      </p>
 
-      <div className="flex w-full items-center gap-3.5 text-caption text-text-muted">
+      <div className="flex w-full items-center gap-3.5 text-caption text-text-muted [&>:last-child]:ml-auto">
         <span className="inline-flex items-center gap-1">
           <MessageSquare className="size-3.5" aria-hidden />
           {commentCount}
@@ -81,10 +87,12 @@ export function BlockCard({
           <Link2 className="size-3.5" aria-hidden />
           {referenceCount}
         </span>
-        <Badge variant={state === 'validated' ? 'success' : 'ai'} className="ml-auto">
-          {state !== 'validated' && <Sparkles aria-hidden />}
-          {labels[state]}
-        </Badge>
+        {badge ?? (
+          <Badge variant={state === 'validated' ? 'success' : 'ai'} className="ml-auto">
+            {state !== 'validated' && <Sparkles aria-hidden />}
+            {labels[state]}
+          </Badge>
+        )}
       </div>
     </Comp>
   )

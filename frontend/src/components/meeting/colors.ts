@@ -28,3 +28,6 @@ export const tintClasses: Record<PaletteColor, string> = {
   sky: 'bg-speaker-sky/13 text-speaker-sky',
   slate: 'bg-speaker-slate/13 text-speaker-slate',
 }
+
+/** Variable CSS de la couleur, pour les styles calculés (graphiques, couleurs mélangées). */
+export const paletteVar = (color: PaletteColor) => `var(--color-speaker-${color})`

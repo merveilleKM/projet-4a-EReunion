@@ -2,9 +2,7 @@
   "common": {
     "appName": "E-Réunion",
     "close": "Fermer",
-    "skipToContent": "Aller au contenu",
-    "comingSoon": "Écran en cours de développement",
-    "useCase": "Cas d'utilisation"
+    "skipToContent": "Aller au contenu"
   },
   "roles": {
     "admin": "Administrateur",
@@ -13,7 +11,7 @@
   "nav": {
     "main": "Navigation principale",
     "openMenu": "Ouvrir le menu",
-    "startRecording": "Démarrer un enregistrement",
+    "startRecording": "Nouvel enregistrement",
     "meetings": "Réunions",
     "search": "Recherche",
     "actions": "Actions",
@@ -23,7 +21,8 @@
     "users": "Utilisateurs",
     "glossary": "Glossaire",
     "settings": "Paramètres",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "profile": "Mon profil"
   },
   "topbar": {
     "searchLabel": "Recherche globale",
@@ -32,27 +31,86 @@
     "notifications": "Notifications"
   },
   "pages": {
-    "login": { "title": "Connexion", "uc": "Authentification et rôles (E1)" },
-    "meetings": { "title": "Réunions", "description": "Enregistrez une réunion en direct ou importez un enregistrement existant.", "uc": "UC1" },
-    "newMeeting": { "title": "Nouvelle réunion", "uc": "UC1, déclenche UC10" },
-    "ready": { "title": "Prêt à enregistrer", "uc": "UC1 (capture en direct)" },
-    "live": { "title": "Réunion en direct", "uc": "UC1 + UC10" },
-    "finalizing": { "title": "Finalisation", "uc": "UC10" },
-    "review": { "title": "Relecture de la réunion", "uc": "UC2, UC8" },
-    "editBlock": { "title": "Modifier le bloc", "uc": "UC2, UC4" },
-    "assignSpeaker": { "title": "Attribuer l'intervenant", "uc": "UC3" },
-    "search": { "title": "Recherche", "uc": "UC5" },
-    "syntheses": { "title": "Synthèses", "uc": "UC7" },
-    "actions": { "title": "Actions et décisions", "uc": "UC6" },
-    "dashboard": { "title": "Tableau de bord", "uc": "UC7" },
-    "users": { "title": "Utilisateurs", "uc": "UC9" },
-    "glossary": { "title": "Glossaire", "uc": "Glossaire des abréviations" },
-    "settings": { "title": "Paramètres", "uc": "Transverse (langue, RGPD)" }
+    "login": {
+      "title": "Connexion"
+    },
+    "meetings": {
+      "title": "Réunions",
+      "description": "Enregistrez une réunion en direct ou importez un enregistrement existant."
+    },
+    "newMeeting": {
+      "title": "Nouvelle réunion"
+    },
+    "ready": {
+      "title": "Prêt à enregistrer"
+    },
+    "live": {
+      "title": "Réunion en direct"
+    },
+    "finalizing": {
+      "title": "Finalisation"
+    },
+    "review": {
+      "title": "Relecture de la réunion"
+    },
+    "editBlock": {
+      "title": "Modifier le bloc"
+    },
+    "assignSpeaker": {
+      "title": "Attribuer l'intervenant"
+    },
+    "search": {
+      "title": "Recherche"
+    },
+    "syntheses": {
+      "title": "Synthèses"
+    },
+    "actions": {
+      "title": "Actions et décisions"
+    },
+    "dashboard": {
+      "title": "Tableau de bord"
+    },
+    "users": {
+      "title": "Utilisateurs"
+    },
+    "glossary": {
+      "title": "Glossaire"
+    },
+    "settings": {
+      "title": "Paramètres"
+    }
   },
   "login": {
-    "demo": "Connexion de démonstration (provisoire)",
-    "asAdmin": "Entrer comme administrateur",
-    "asEditor": "Entrer comme rédacteur"
+    "title": "Connexion",
+    "subtitle": "Bon retour. Utilisez votre compte professionnel.",
+    "email": "Email",
+    "emailPlaceholder": "prenom.nom@entreprise.com",
+    "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "remember": "Se souvenir de moi",
+    "forgot": "Mot de passe oublié ?",
+    "forgotHelp": "Contactez votre administrateur pour réinitialiser votre mot de passe.",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "errors": {
+      "emailRequired": "Saisissez votre adresse email.",
+      "emailInvalid": "Saisissez une adresse email valide.",
+      "passwordRequired": "Saisissez votre mot de passe.",
+      "invalidCredentials": "Email ou mot de passe incorrect.",
+      "unknown": "La connexion a échoué. Réessayez.",
+      "inactive": "Ce compte n'est pas actif (désactivé ou invitation pas encore acceptée). Contactez votre administrateur."
+    },
+    "demo": "Démo : olivier.mogonel@videosynthese.com (admin) ou alice.dupont@videosynthese.com (rédacteur), mot de passe « demo ».",
+    "hero": {
+      "title": "Transformez chaque réunion en compte rendu structuré et consultable, en direct.",
+      "text": "Lancez l'enregistrement au début de la réunion : E-Réunion transcrit, reconnaît qui parle et rédige le compte rendu bloc par bloc pendant que vous parlez.",
+      "feature1": "Transcription et blocs en direct pendant que vous parlez",
+      "feature2": "Intervenants détectés, nommés en un clic",
+      "feature3": "L'IA propose, vous validez : rien ne compte avant votre accord"
+    },
+    "footer": "VideoSynthese · E-Réunion © 2026"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -62,5 +120,1144 @@
   "forbidden": {
     "title": "Accès réservé",
     "text": "Cette page est réservée aux administrateurs."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {{n}}"
+  },
+  "meetings": {
+    "import": "Importer un enregistrement",
+    "new": "Nouvelle réunion",
+    "open": "Ouvrir",
+    "delete": "Supprimer",
+    "actionsFor": "Actions pour « {{title}} »",
+    "agenda_one": "Ordre du jour · {{count}} point",
+    "agenda_other": "Ordre du jour · {{count}} points",
+    "loading": "Chargement des réunions",
+    "loadError": "Impossible de charger les réunions.",
+    "retry": "Réessayer",
+    "showing_one": "{{from}}–{{to}} sur {{count}} réunion",
+    "showing_other": "{{from}}–{{to}} sur {{count}} réunions",
+    "deleted": "Réunion supprimée",
+    "deleteFailed": "La suppression a échoué",
+    "deleteDialog": {
+      "title": "Supprimer la réunion ?",
+      "text": "« {{title}} » sera supprimée avec sa vidéo, sa transcription et ses blocs. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "empty": {
+      "title": "Aucune réunion",
+      "text": "Aucune réunion ne correspond à ces filtres.",
+      "reset": "Réinitialiser les filtres"
+    },
+    "live": {
+      "label": "Enregistrement en cours",
+      "title": "« {{title}} » est en cours d'enregistrement",
+      "details": "{{speakers}} intervenants · {{blocks}} blocs rédigés · lancé par {{by}}",
+      "open": "Ouvrir la vue en direct"
+    },
+    "filters": {
+      "text": "Filtrer par titre ou participant",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts",
+      "period": "Période",
+      "periods": {
+        "all": "Toutes les dates",
+        "1m": "Dernier mois",
+        "3m": "3 derniers mois",
+        "6m": "6 derniers mois",
+        "12m": "12 derniers mois"
+      },
+      "source": "Source",
+      "allSources": "Direct et importées"
+    },
+    "view": {
+      "label": "Affichage",
+      "list": "Vue liste",
+      "grid": "Vue grille"
+    },
+    "columns": {
+      "meeting": "Réunion",
+      "date": "Date",
+      "duration": "Durée",
+      "participants": "Participants",
+      "source": "Source",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "source": {
+      "live": "Enregistrement direct",
+      "import": "Fichier importé"
+    },
+    "status": {
+      "recording": "Enregistrement",
+      "scheduled": "Planifiée",
+      "finalizing": "Finalisation · {{progress}} %",
+      "to_review_one": "À relire · {{count}} bloc",
+      "to_review_other": "À relire · {{count}} blocs",
+      "validated": "Validée",
+      "failed": "Échec"
+    },
+    "statusName": {
+      "recording": "En cours d'enregistrement",
+      "scheduled": "Planifiée",
+      "finalizing": "En finalisation",
+      "to_review": "À relire",
+      "validated": "Validée",
+      "failed": "Échec"
+    }
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "Anglais",
+    "es": "Espagnol",
+    "de": "Allemand"
+  },
+  "newMeeting": {
+    "stepOf": "Étape {{step}} sur {{total}}",
+    "stepsLabel": "Étapes de création",
+    "steps": {
+      "details": {
+        "name": "Détails",
+        "hint": "décrivez la réunion."
+      },
+      "participants": {
+        "name": "Participants",
+        "hint": "choisissez les personnes invitées."
+      },
+      "documents": {
+        "name": "Documents",
+        "hint": "ajoutez les documents de référence."
+      },
+      "capture": {
+        "name": "Capture",
+        "hint": "choisissez comment la réunion sera captée."
+      }
+    },
+    "cancel": "Annuler",
+    "back": "Retour",
+    "continue": "Continuer",
+    "saveScheduled": "Enregistrer comme planifiée",
+    "toAudioCheck": "Continuer vers le test audio",
+    "startImport": "Importer et lancer le traitement",
+    "details": {
+      "title": "Titre de la réunion",
+      "titlePlaceholder": "Ex. Comité de pilotage hebdomadaire",
+      "date": "Date",
+      "time": "Heure",
+      "agenda": "Ordre du jour",
+      "agendaHint": "Un point par ligne (facultatif).",
+      "agendaPlaceholder": "Budget de lancement\nPlanning des livraisons"
+    },
+    "participants": {
+      "legend": "Qui participe ?",
+      "selected_one": "{{count}} sélectionné",
+      "selected_other": "{{count}} sélectionnés",
+      "search": "Rechercher une personne",
+      "none": "Aucune personne trouvée."
+    },
+    "documents": {
+      "intro": "Ajoutez les documents utiles à la réunion (facultatif). Ils pourront être liés aux blocs du compte rendu.",
+      "add": "Ajouter des documents",
+      "formats": "PDF, Word, PowerPoint, Excel ou texte",
+      "remove": "Retirer {{name}}"
+    },
+    "capture": {
+      "participants_one": "{{count}} participant",
+      "participants_other": "{{count}} participants",
+      "documents_one": "{{count}} document de référence",
+      "documents_other": "{{count}} documents de référence",
+      "edit": "Modifier",
+      "question": "Comment cette réunion sera-t-elle captée ?",
+      "live": {
+        "title": "Enregistrer en direct pendant la réunion",
+        "recommended": "Recommandé",
+        "text": "Lancez l'enregistrement au début de la réunion. E-Réunion transcrit, détecte qui parle et rédige les blocs pendant que vous parlez."
+      },
+      "audio": {
+        "label": "Source audio",
+        "room": "Micro de la salle",
+        "app": "Audio de l'application",
+        "both": "Les deux",
+        "hint": "« Audio de l'application » capte le son d'un onglet Teams, Zoom ou Meet."
+      },
+      "spokenLanguage": "Langue parlée",
+      "minutesLanguage": "Langue du compte rendu",
+      "ai": "Rédiger les blocs en direct avec l'IA",
+      "aiBadge": "Vous validez ensuite",
+      "import": {
+        "title": "Importer un enregistrement",
+        "text": "La réunion a déjà eu lieu ? Envoyez le fichier audio ou vidéo (MP4, MOV, WebM, MP3, WAV · 2 Go max). Le traitement démarre automatiquement.",
+        "choose": "Choisir un fichier",
+        "change": "Changer de fichier"
+      }
+    },
+    "errors": {
+      "title": "Saisissez un titre.",
+      "date": "Choisissez une date.",
+      "time": "Choisissez une heure.",
+      "participants": "Sélectionnez au moins un participant.",
+      "importFile": "Choisissez le fichier à importer.",
+      "importSize": "Le fichier dépasse 2 Go."
+    },
+    "done": {
+      "scheduled": "Réunion planifiée",
+      "imported": "Import lancé : traitement en cours",
+      "error": "La réunion n'a pas pu être créée"
+    }
+  },
+  "ready": {
+    "loading": "Chargement de la réunion",
+    "loadError": "Impossible de charger la réunion.",
+    "notFound": {
+      "title": "Réunion introuvable",
+      "text": "Cette réunion n'existe pas ou a été supprimée.",
+      "back": "Retour aux réunions"
+    },
+    "breadcrumb": "Fil d'Ariane",
+    "expected_one": "{{count}} participant attendu",
+    "expected_other": "{{count}} participants attendus",
+    "agendaItems_one": "{{count}} point à l'ordre du jour",
+    "agendaItems_other": "{{count}} points à l'ordre du jour",
+    "scheduledAt": "Planifiée · {{time}}",
+    "cancel": "Annuler",
+    "editMeeting": "Modifier la réunion",
+    "start": "Lancer l'enregistrement",
+    "startHint": "Cliquez sur le bouton ou appuyez sur Espace quand la réunion commence. Vous pourrez mettre en pause, marquer une décision ou ajouter une note à tout moment.",
+    "startError": "Impossible de lancer l'enregistrement. Réessayez.",
+    "audio": {
+      "title": "Test audio",
+      "status": {
+        "idle": "Micro non testé",
+        "requesting": "Autorisation en attente…",
+        "listening": "Aucun son détecté pour l'instant",
+        "ok": "✓ Signal OK — on vous entend",
+        "denied": "Micro inaccessible",
+        "unsupported": "Test indisponible"
+      },
+      "help": {
+        "denied": "Autorisez l'accès au micro dans votre navigateur, puis relancez le test.",
+        "unsupported": "Ce navigateur ne donne pas accès au micro (la page doit être en https ou sur localhost)."
+      },
+      "test": "Tester le micro",
+      "stopTest": "Arrêter le test",
+      "microphone": "Micro",
+      "defaultMic": "Micro par défaut",
+      "micN": "Micro {{n}}",
+      "level": "Niveau d'entrée",
+      "tip": "Astuce : posez l'ordinateur au milieu de la table. En réunion hybride, choisissez « Les deux » pour capter aussi les participants à distance."
+    },
+    "options": {
+      "title": "Transcription en direct",
+      "spoken": "Parlé :",
+      "aiBadge": "IA",
+      "draft": {
+        "title": "Rédiger les blocs en direct",
+        "text": "Un nouveau bloc à chaque changement d'intervenant ou de sujet."
+      },
+      "figures": {
+        "title": "Vérifier les chiffres",
+        "text": "Les montants et % prononcés sont comparés aux documents de référence."
+      },
+      "abbreviations": {
+        "title": "Détecter les abréviations",
+        "text": "Les sigles sont soulignés et ajoutés au glossaire."
+      },
+      "subtitles": {
+        "title": "Afficher les sous-titres en direct",
+        "text": "De grands sous-titres pour les participants qui en ont besoin."
+      },
+      "aiNote": "Tout ce que l'IA rédige reste « À relire » et n'est pris en compte qu'après validation par une personne."
+    },
+    "consent": {
+      "title": "Consentement à l'enregistrement",
+      "text": "Informez les participants que la réunion est enregistrée et transcrite, et de la durée de conservation (RGPD).",
+      "check": "Tous les participants ont été informés",
+      "error": "Confirmez que les participants ont été informés avant de lancer l'enregistrement.",
+      "keepFor_one": "L'enregistrement est conservé {{count}} mois.",
+      "keepFor_other": "L'enregistrement est conservé {{count}} mois."
+    },
+    "participants": {
+      "title": "Participants attendus ({{count}})",
+      "text": "Leurs voix leur sont associées pendant ou après la réunion.",
+      "add": "Ajouter",
+      "addLabel": "Ajouter un participant",
+      "none": "Tout l'annuaire est déjà invité.",
+      "empty": "Aucun participant pour l'instant.",
+      "added": "{{name}} a été ajouté(e)"
+    },
+    "agenda": {
+      "title": "Ordre du jour",
+      "empty": "Aucun point à l'ordre du jour."
+    },
+    "documents": {
+      "title": "Documents de référence",
+      "empty": "Aucun document joint.",
+      "types": {
+        "excel": "Excel",
+        "pdf": "PDF",
+        "powerpoint": "PowerPoint",
+        "word": "Word",
+        "other": "Fichier"
+      }
+    },
+    "edit": {
+      "title": "Modifier la réunion",
+      "text": "Les changements sont visibles par tous les participants.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "saved": "Réunion mise à jour",
+      "error": "La modification a échoué"
+    }
+  },
+  "live": {
+    "loading": "Chargement de la réunion en direct",
+    "loadError": "Impossible de charger la réunion en direct.",
+    "barLabel": "Enregistrement en cours",
+    "rec": "REC",
+    "paused": "En pause",
+    "elapsed": "Durée enregistrée",
+    "source": {
+      "room": "Micro de la salle",
+      "app": "Audio de l'application",
+      "both": "Salle + application"
+    },
+    "languages": "{{from}} → compte rendu {{to}}",
+    "speakers_one": "{{count}} intervenant",
+    "speakers_other": "{{count}} intervenants",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "markDecision": "Marquer une décision",
+    "addNote": "Ajouter une note",
+    "stop": "Arrêter et terminer",
+    "pausedToast": "Enregistrement en pause",
+    "resumed": "Enregistrement repris",
+    "decisionMarked": "Décision marquée sur le bloc de {{time}}",
+    "decisionRemoved": "Décision retirée",
+    "noBlock": "Aucun bloc à marquer pour l'instant.",
+    "transcript": {
+      "title": "Transcription en direct",
+      "auto": "Auto",
+      "subtitles": "Sous-titres",
+      "empty": "La transcription apparaîtra ici dès que quelqu'un parlera."
+    },
+    "speakersPanel": {
+      "title": "Intervenants détectés ({{count}})",
+      "talkTime": "Temps de parole",
+      "assign": "Attribuer à un participant",
+      "assignTo": "Qui est {{label}} ?",
+      "assigned": "{{label}} est maintenant {{name}}",
+      "empty": "Aucun intervenant détecté pour l'instant.",
+      "none": "Tous les participants sont déjà identifiés."
+    },
+    "minutes": {
+      "title": "Compte rendu · Blocs ({{count}})",
+      "draftedLive": "Rédigé en direct",
+      "addBlock": "Bloc",
+      "filter": "Filtrer les blocs par thème",
+      "all": "Tous {{count}}",
+      "now": "maintenant",
+      "states": {
+        "validated": "Validé",
+        "aiReview": "IA · À relire",
+        "live": "Rédaction…",
+        "decision": "Décision marquée",
+        "note": "Note"
+      },
+      "empty": "Les blocs rédigés par l'IA apparaîtront ici.",
+      "aiOff": "La rédaction par l'IA est désactivée : ajoutez vos blocs à la main.",
+      "noMatch": "Aucun bloc pour ce thème."
+    },
+    "alerts": {
+      "figureTitle": "Écart de chiffres détecté · {{said}} annoncés",
+      "figureText": "{{file}} indique {{reference}} (écart {{gap}}). À vérifier après la réunion.",
+      "abbreviation": "Nouvelle abréviation « {{term}} » — ajoutée au glossaire (à confirmer)"
+    },
+    "add": {
+      "noteTitle": "Ajouter une note",
+      "blockTitle": "Ajouter un bloc",
+      "text": "Placé à {{time}} dans le compte rendu.",
+      "label": "Texte",
+      "theme": "Thème",
+      "noTheme": "Aucun thème",
+      "required": "Saisissez un texte.",
+      "save": "Ajouter",
+      "cancel": "Annuler",
+      "noteAdded": "Note ajoutée",
+      "blockAdded": "Bloc ajouté"
+    },
+    "stopDialog": {
+      "title": "Arrêter l'enregistrement ?",
+      "text": "La réunion a duré {{duration}} ({{blocks}} blocs). L'enregistrement s'arrête et l'IA finalise le compte rendu ; vous pourrez ensuite relire chaque bloc.",
+      "confirm": "Arrêter et terminer",
+      "cancel": "Continuer l'enregistrement",
+      "error": "Impossible d'arrêter l'enregistrement. Réessayez."
+    }
+  },
+  "themes": {
+    "budget": "Budget",
+    "marketing": "Marketing",
+    "logistics": "Logistique",
+    "planning": "Planning",
+    "staffing": "Effectifs",
+    "risks": "Risques"
+  },
+  "finalizing": {
+    "loading": "Chargement du traitement",
+    "loadError": "Impossible de charger l'avancement du traitement.",
+    "savedTitle": "Enregistrement sauvegardé — {{duration}} capturées",
+    "importedTitle": "Enregistrement importé",
+    "doneTitle": "Compte rendu prêt à relire",
+    "failedTitle": "Le traitement a échoué",
+    "failedText": "L'IA n'a pas pu traiter ce fichier (format illisible ou son trop faible). Vous pouvez relancer le traitement ; l'enregistrement d'origine est conservé.",
+    "blocksDrafted_one": "{{count}} bloc rédigé en direct",
+    "blocksDrafted_other": "{{count}} blocs rédigés en direct",
+    "inProgress": "Passe finale en cours",
+    "doneLabel": "Traitement terminé",
+    "state": {
+      "done": "terminé",
+      "active": "en cours",
+      "pending": "en attente"
+    },
+    "steps": {
+      "audio": {
+        "title": "Audio sauvegardé en sécurité",
+        "text": "Copie chiffrée stockée sur le serveur",
+        "textImport": "Fichier importé et copie chiffrée stockée sur le serveur"
+      },
+      "transcript": {
+        "title": "Transcription terminée",
+        "text": "Passe finale haute précision sur tout l'audio"
+      },
+      "speakers": {
+        "title": "Intervenants revérifiés",
+        "text": "Fusion des voix détectées deux fois"
+      },
+      "blocks": {
+        "title": "Blocs et brouillon de synthèse",
+        "text": "Thèmes affinés, points clés et décisions"
+      },
+      "figures": {
+        "title": "Vérification des chiffres",
+        "text_one": "Comparaison avec {{count}} document de référence",
+        "text_other": "Comparaison avec {{count}} documents de référence"
+      }
+    },
+    "leaveHint": "Vous pouvez quitter cette page : vous serez prévenu quand le compte rendu sera prêt à relire.",
+    "readyToast": "Le compte rendu est prêt à relire",
+    "back": "Retour aux réunions",
+    "reviewNow": "Commencer la relecture",
+    "review": "Relire le compte rendu",
+    "retry": "Relancer le traitement",
+    "retryError": "Impossible de relancer le traitement. Réessayez."
+  },
+  "review": {
+    "loading": "Chargement du compte rendu",
+    "loadError": "Impossible de charger le compte rendu.",
+    "saveError": "L'enregistrement du bloc a échoué",
+    "source": {
+      "live": "enregistrée en direct",
+      "import": "enregistrement importé"
+    },
+    "blocksCount_one": "{{count}} bloc",
+    "blocksCount_other": "{{count}} blocs",
+    "blocks": "Blocs ({{count}})",
+    "filterBlocks": "Filtrer les blocs",
+    "all": "Tous",
+    "toReview": "À relire ({{count}})",
+    "noBlocks": "Aucun bloc ne correspond à ces filtres.",
+    "gap": "écart {{gap}}",
+    "processing": "L'IA finalise encore le compte rendu ({{progress}} %). Vous pouvez déjà relire les blocs rédigés en direct.",
+    "followProcessing": "Suivre le traitement",
+    "player": {
+      "position": "Position dans l'enregistrement",
+      "play": "Lire",
+      "pause": "Pause",
+      "rate": "Vitesse de lecture : {{rate}}×",
+      "subtitles": "Sous-titres",
+      "mute": "Couper le son",
+      "fullscreen": "Plein écran"
+    },
+    "tabs": {
+      "label": "Analyse de la réunion",
+      "speakers": "Intervenants",
+      "glossary": "Glossaire ({{count}})",
+      "references": "Références ({{count}})",
+      "figures_one": "Chiffres ({{count}} écart)",
+      "figures_other": "Chiffres ({{count}} écarts)",
+      "actions": "Actions ({{count}})"
+    },
+    "interventions_one": "{{count}} intervention",
+    "interventions_other": "{{count}} interventions",
+    "glossaryStatus": {
+      "confirmed": "Confirmé",
+      "to_confirm": "À confirmer"
+    },
+    "noDefinition": "Définition à compléter",
+    "figureRow": "{{said}} annoncés · {{file}} indique {{reference}}",
+    "empty": {
+      "glossary": "Aucune abréviation détectée.",
+      "references": "Aucun bloc n'est relié à un document.",
+      "figures": "Aucun écart de chiffres détecté.",
+      "actions": "Aucune action détectée."
+    },
+    "export": {
+      "button": "Exporter",
+      "md": "Markdown (.md)",
+      "txt": "Texte brut (.txt)",
+      "done": "Compte rendu exporté",
+      "blocks": "Compte rendu",
+      "actions": "Actions"
+    },
+    "validate": {
+      "button": "Valider la réunion",
+      "validated": "Réunion validée",
+      "title": "Valider la réunion ?",
+      "text_one": "{{count}} bloc proposé par l'IA n'a pas encore été relu. En validant, il sera considéré comme relu et le compte rendu sera clôturé.",
+      "text_other": "{{count}} blocs proposés par l'IA n'ont pas encore été relus. En validant, ils seront considérés comme relus et le compte rendu sera clôturé.",
+      "cancel": "Continuer la relecture",
+      "confirm": "Tout valider et clôturer",
+      "done": "Réunion validée",
+      "error": "La validation a échoué. Réessayez."
+    }
+  },
+  "editBlock": {
+    "title": "Modifier le bloc",
+    "subtitle": "{{title}} · bloc {{index}} sur {{total}}",
+    "aiBanner": "Proposé par l'IA — écoutez, corrigez, puis validez.",
+    "validatedBanner": "Bloc relu et validé. Vous pouvez encore le corriger.",
+    "readOnly": "Réunion validée : le compte rendu n'est plus modifiable.",
+    "validate": "Valider le bloc",
+    "start": "Début",
+    "end": "Fin",
+    "now": "Maintenant",
+    "nowHint": "Fin = position du lecteur ({{time}})",
+    "speaker": "Intervenant",
+    "theme": "Thème",
+    "noTheme": "Aucun thème",
+    "unknownSpeaker": "{{label}} est une voix non identifiée.",
+    "assignSpeaker": "L'attribuer à un participant",
+    "summary": "Résumé",
+    "summaryPlaceholder": "Une phrase qui résume le bloc",
+    "text": "Texte",
+    "abbrevDone_one": "{{count}} abréviation développée avec le glossaire.",
+    "abbrevDone_other": "{{count}} abréviations développées avec le glossaire.",
+    "abbrevNone": "Aucune abréviation du glossaire à développer.",
+    "editor": {
+      "toolbar": "Mise en forme du texte",
+      "bold": "Gras",
+      "italic": "Italique",
+      "list": "Liste à puces",
+      "link": "Lien",
+      "abbrev": "Aa Abrév.",
+      "abbrevHint": "Développer les abréviations du glossaire",
+      "boldText": "texte en gras",
+      "italicText": "texte en italique",
+      "item": "élément",
+      "linkText": "texte du lien"
+    },
+    "errors": {
+      "time": "Heure invalide (format hh:mm:ss).",
+      "order": "La fin doit être après le début.",
+      "duration": "Au-delà de la fin de la réunion ({{time}}).",
+      "text": "Le texte du bloc ne peut pas être vide."
+    },
+    "references": {
+      "title": "Références ({{count}})",
+      "add": "Ajouter une référence",
+      "document": "Document",
+      "location": "Emplacement",
+      "locationPlaceholder": "p. 4, cellule C12…",
+      "confirm": "Ajouter",
+      "cancel": "Annuler",
+      "remove": "Retirer la référence {{name}}",
+      "required": "Indiquez le document."
+    },
+    "comments": {
+      "title": "Commentaires ({{count}})",
+      "placeholder": "Écrire un commentaire…",
+      "send": "Publier le commentaire"
+    },
+    "delete": "Supprimer le bloc",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "saved": "Bloc enregistré",
+    "validated": "Bloc validé",
+    "deleted": "Bloc supprimé",
+    "error": "Enregistrement impossible. Réessayez.",
+    "deleteDialog": {
+      "title": "Supprimer ce bloc ?",
+      "text": "Le bloc, ses références et ses commentaires seront supprimés. Cette action est définitive.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "discardDialog": {
+      "title": "Abandonner les modifications ?",
+      "text": "Vos modifications de ce bloc ne seront pas enregistrées.",
+      "cancel": "Continuer l'édition",
+      "confirm": "Abandonner"
+    },
+    "assigned": "{{label}} a été attribué à {{name}} — tous ses blocs ont été mis à jour."
+  },
+  "assignSpeaker": {
+    "title": "Qui est {{label}} ?",
+    "subtitle_one": "{{count}} bloc · {{time}} de temps de parole",
+    "subtitle_other": "{{count}} blocs · {{time}} de temps de parole",
+    "sample": {
+      "label": "Écouter un extrait de 10 s",
+      "play": "Écouter un extrait de 10 s de cette voix",
+      "pause": "Mettre l'extrait en pause",
+      "quote": "« {{text}} »"
+    },
+    "participants": "Attribuer à un participant",
+    "newParticipant": "Nouveau participant",
+    "merge": "Ou fusionner avec un autre intervenant détecté",
+    "mergePlaceholder": "Choisir un intervenant…",
+    "allBlocks_one": "Le bloc de {{label}} sera mis à jour.",
+    "allBlocks_other": "Les {{count}} blocs de {{label}} seront mis à jour en une fois.",
+    "cancel": "Annuler",
+    "assign": "Attribuer",
+    "done": "{{label}} attribué à {{name}}",
+    "error": "Attribution impossible. Réessayez."
+  },
+  "search": {
+    "description": "Trouvez un mot-clé — ou une idée dite avec d'autres mots — dans toutes les réunions.",
+    "label": "Rechercher dans les comptes rendus",
+    "placeholder": "Ex. : retard fournisseur, budget TV…",
+    "submit": "Rechercher",
+    "mode": {
+      "label": "Type de recherche",
+      "notion": "Mot-clé + notion",
+      "keyword": "Mot-clé seul"
+    },
+    "filters": {
+      "label": "Filtres",
+      "speaker": "Intervenant",
+      "allSpeakers": "Tous les intervenants",
+      "theme": "Thème",
+      "allThemes": "Tous les thèmes",
+      "meeting": "Réunion",
+      "allMeetings": "Toutes les réunions",
+      "clear": "Effacer les filtres"
+    },
+    "results": "Résultats",
+    "loading": "Recherche en cours",
+    "error": "La recherche a échoué.",
+    "summary_one": "{{count}} résultat · {{exact}} correspondance exacte · {{similar}} au sens proche",
+    "summary_other": "{{count}} résultats · {{exact}} correspondances exactes · {{similar}} au sens proche",
+    "summaryKeyword_one": "{{count}} résultat",
+    "summaryKeyword_other": "{{count}} résultats",
+    "exact": "Correspondance exacte",
+    "similar": "Sens proche",
+    "play": "Écouter à {{time}}",
+    "openBlock": "Ouvrir le bloc",
+    "start": {
+      "title": "Que cherchez-vous ?",
+      "text": "Tapez un mot-clé, un nom ou une idée. En mode « Mot-clé + notion », l'IA trouve aussi les passages qui disent la même chose avec d'autres mots."
+    },
+    "none": {
+      "title": "Aucun résultat pour « {{q}} »",
+      "text": "Essayez d'autres mots, élargissez la période ou retirez des filtres.",
+      "tryNotion": "Chercher aussi par le sens"
+    },
+    "notions": {
+      "title": "Notions proches",
+      "text": "Idées proches de votre recherche, trouvées par le sens :",
+      "none": "Aucune notion proche pour cette recherche."
+    },
+    "recent": {
+      "title": "Recherches récentes",
+      "clear": "Effacer",
+      "none": "Aucune recherche récente."
+    }
+  },
+  "syntheses": {
+    "description": "Vue consolidée par réunion, thème ou intervenant — construite uniquement à partir des blocs validés.",
+    "generate": "Générer la synthèse",
+    "generating": "Génération…",
+    "generated": "Synthèse générée : relisez-la avant de la valider.",
+    "writing_one": "L'IA rédige la synthèse à partir de {{count}} bloc validé…",
+    "writing_other": "L'IA rédige la synthèse à partir de {{count}} blocs validés…",
+    "axis": {
+      "label": "Synthèse par",
+      "meeting": "Par réunion",
+      "theme": "Par thème",
+      "speaker": "Par intervenant"
+    },
+    "target": {
+      "meeting": "Réunion",
+      "theme": "Thème",
+      "speaker": "Intervenant"
+    },
+    "title_one": "{{target}} — {{count}} réunion",
+    "title_other": "{{target}} — {{count}} réunions",
+    "sourceCount_one": "{{count}} bloc source",
+    "sourceCount_other": "{{count}} blocs sources",
+    "speakerCount_one": "{{count}} intervenant",
+    "speakerCount_other": "{{count}} intervenants",
+    "draft": "Brouillon IA · non validé",
+    "draftEdited": "Brouillon modifié · non validé",
+    "validatedBy": "Validée par {{name}} · {{date}}",
+    "edit": "Modifier",
+    "validate": "Valider",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "editHint": "Corrigez ou supprimez des points. Une synthèse modifiée doit être validée à nouveau.",
+    "itemLabel": "Point de la section {{section}}",
+    "removeItem": "Supprimer le point « {{text}} »",
+    "sections": {
+      "keyPoints": "Points clés",
+      "decisions": "Décisions",
+      "questions": "Questions ouvertes"
+    },
+    "emptySection": "Rien dans les blocs validés.",
+    "listen": "Écouter : {{title}}, {{moment}}",
+    "sources_one": "Bloc source ({{count}})",
+    "sources_other": "Blocs sources ({{count}})",
+    "seeAll": "Voir tout",
+    "seeLess": "Voir moins",
+    "saved": "Synthèse enregistrée",
+    "validatedToast": "Synthèse validée",
+    "error": "L'opération a échoué. Réessayez.",
+    "loading": "Chargement de la synthèse",
+    "loadError": "Impossible de charger la synthèse.",
+    "none": {
+      "title": "Pas encore de synthèse pour « {{target}} »",
+      "text_one": "L'IA peut la rédiger à partir du bloc validé de cette sélection.",
+      "text_other": "L'IA peut la rédiger à partir des {{count}} blocs validés de cette sélection."
+    },
+    "noSources": {
+      "title": "Aucun bloc validé pour cette sélection",
+      "text": "Les synthèses n'utilisent que des blocs relus et validés. Validez des blocs dans la relecture des réunions, ou élargissez la période.",
+      "short": "Aucun bloc validé."
+    },
+    "regenerate": {
+      "title": "Remplacer la synthèse actuelle ?",
+      "text": "L'IA va rédiger un nouveau brouillon à partir des blocs validés. Vos modifications et la validation actuelle seront perdues.",
+      "confirm": "Générer à nouveau"
+    }
+  },
+  "actions": {
+    "description": "Tout ce qui a été décidé en réunion, avec un responsable et une échéance.",
+    "export": "Exporter",
+    "exported_one": "{{count}} action exportée.",
+    "exported_other": "{{count}} actions exportées.",
+    "new": "Nouvelle action",
+    "loading": "Chargement des actions…",
+    "loadError": "Impossible de charger les actions.",
+    "empty": {
+      "title": "Aucune action",
+      "text": "Aucune action ne correspond à ces filtres. Changez de filtre ou créez une action à partir d'une décision."
+    },
+    "caption_one": "{{count}} action",
+    "caption_other": "{{count}} actions",
+    "filters": {
+      "status": "Filtrer par état",
+      "all": "Toutes",
+      "owner": "Filtrer par responsable",
+      "everyone": "Responsable : tout le monde",
+      "meeting": "Filtrer par réunion",
+      "allMeetings": "Toutes les réunions"
+    },
+    "columns": {
+      "action": "Action",
+      "owner": "Responsable",
+      "source": "Source",
+      "meeting": "Réunion",
+      "moment": "Moment",
+      "due": "Échéance",
+      "status": "État"
+    },
+    "status": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminée",
+      "overdue": "En retard"
+    },
+    "overdueBy_one": "En retard · {{count}} jour",
+    "overdueBy_other": "En retard · {{count}} jours",
+    "changeStatus": "Changer l'état de « {{action}} »",
+    "statusChanged": "État changé : {{status}}.",
+    "decisions": {
+      "title": "Dernières décisions",
+      "badge": "Décision",
+      "seeAll": "Voir tout ({{count}})",
+      "seeLess": "Voir moins",
+      "none": "Aucune décision validée pour l'instant.",
+      "createAction": "Créer une action"
+    },
+    "dialog": {
+      "editTitle": "Modifier l'action",
+      "newTitle": "Nouvelle action",
+      "text": "Une action a toujours un responsable ; l'échéance est conseillée.",
+      "saved": "Action enregistrée.",
+      "created": "Action créée.",
+      "deleted": "Action supprimée.",
+      "error": "L'action n'a pas pu être enregistrée. Réessayez.",
+      "delete": "Supprimer",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "create": "Créer l'action",
+      "errors": {
+        "text": "Décrivez l'action.",
+        "owner": "Choisissez un responsable.",
+        "meeting": "Choisissez la réunion d'où vient l'action."
+      },
+      "fields": {
+        "text": "Action",
+        "textPlaceholder": "Ex. : envoyer le devis signé au client",
+        "owner": "Responsable",
+        "ownerPlaceholder": "Choisir une personne",
+        "due": "Échéance",
+        "status": "État",
+        "meeting": "Réunion source",
+        "meetingLocked": "Fixée par l'origine de l'action.",
+        "meetingPlaceholder": "Choisir une réunion"
+      }
+    }
+  },
+  "dashboard": {
+    "description": "Temps de parole, thèmes et tendances au fil des réunions.",
+    "validatedOnly": "Blocs validés uniquement",
+    "loading": "Chargement du tableau de bord…",
+    "loadError": "Impossible de charger le tableau de bord.",
+    "empty": {
+      "title": "Rien à analyser sur cette période",
+      "text": "Aucune réunion de cette période n'a de bloc validé. Validez des comptes rendus ou élargissez la période.",
+      "allDates": "Voir toutes les dates"
+    },
+    "filters": {
+      "period": "Période",
+      "meeting": "Réunion",
+      "allMeetings": "Toutes les réunions"
+    },
+    "seeLess": "Voir moins",
+    "stats": {
+      "meetings": "Réunions",
+      "hours": "Heures analysées",
+      "speakers": "Intervenants",
+      "openActions": "Actions ouvertes",
+      "vsPrevious": "{{value}} vs période précédente",
+      "withValidated": "avec au moins un bloc validé",
+      "perMeeting": "≈ {{value}} par réunion",
+      "identified": "participants identifiés",
+      "newSpeakers_one": "+{{count}} nouveau",
+      "newSpeakers_other": "+{{count}} nouveaux",
+      "newSpeakers_zero": "aucun nouveau",
+      "overdue_one": "{{count}} en retard",
+      "overdue_other": "{{count}} en retard",
+      "overdue_zero": "aucune en retard"
+    },
+    "talk": {
+      "title": "Temps de parole par intervenant",
+      "metric": "Mesure du temps de parole",
+      "total": "Total",
+      "average": "Moyenne",
+      "max": "Max",
+      "help": {
+        "total": "Temps de parole total sur la période.",
+        "average": "Temps de parole moyen par réunion.",
+        "max": "Temps de parole le plus long sur une réunion."
+      },
+      "detail": "{{name}} · total {{total}} · moyenne {{average}} · max {{max}} · {{count}} réunion(s)",
+      "seeAll": "Voir tout ({{count}})",
+      "none": "Aucun temps de parole attribué à un participant."
+    },
+    "themes": {
+      "title": "Temps par thème",
+      "total": "au total",
+      "legend": "Répartition par thème, {{total}} au total",
+      "none": "Aucun bloc validé n'a de thème."
+    },
+    "words": {
+      "title": "Mots les plus fréquents",
+      "legend": "Couleur : thème du mot",
+      "detail": "{{word}} · {{count}} occurrence(s) · {{theme}}",
+      "occurrences_one": "{{count}} occurrence",
+      "occurrences_other": "{{count}} occurrences",
+      "none": "Pas encore assez de texte validé."
+    },
+    "trend": {
+      "title": "« {{theme}} » au fil des réunions",
+      "theme": "Thème suivi",
+      "point": "{{meeting}}, {{date}} : {{value}}",
+      "none": "Ce thème n'apparaît dans aucune réunion de la période."
+    }
+  },
+  "users": {
+    "description": "Gérez les comptes et les rôles. Les admins ont tous les droits d'un rédacteur, plus les utilisateurs, les synthèses et les statistiques.",
+    "invite": "Inviter un utilisateur",
+    "you": "vous",
+    "now": "Maintenant",
+    "never": "Jamais connecté",
+    "count_one": "{{count}} utilisateur",
+    "count_other": "{{count}} utilisateurs",
+    "loading": "Chargement des utilisateurs…",
+    "loadError": "Impossible de charger les utilisateurs.",
+    "error": "L'opération a échoué. Réessayez.",
+    "empty": {
+      "title": "Aucun utilisateur",
+      "text": "Aucun compte ne correspond à cette recherche ou à ces filtres."
+    },
+    "caption": "Comptes de l'application, avec leur rôle et leur statut",
+    "filters": {
+      "search": "Rechercher par nom ou e-mail",
+      "role": "Filtrer par rôle",
+      "allRoles": "Tous les rôles",
+      "status": "Filtrer par statut",
+      "allStatuses": "Tous les statuts"
+    },
+    "columns": {
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "status": "Statut",
+      "lastActive": "Dernière activité",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Actif",
+      "invited": "Invitation envoyée",
+      "deactivated": "Désactivé"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "editLabel": "Modifier le compte de {{name}}",
+      "deactivate": "Désactiver",
+      "deactivateLabel": "Désactiver le compte de {{name}}",
+      "reactivate": "Réactiver",
+      "reactivateLabel": "Réactiver le compte de {{name}}",
+      "cancelInvite": "Annuler l'invitation",
+      "cancelInviteLabel": "Annuler l'invitation de {{name}}",
+      "resend": "Renvoyer l'invitation"
+    },
+    "changeRole": "Changer le rôle de {{name}} (actuellement {{role}})",
+    "roleChanged": "{{name}} est maintenant {{role}}.",
+    "selfDeactivate": "Vous ne pouvez pas désactiver votre propre compte.",
+    "invited": "Invitation envoyée à {{email}}.",
+    "resent": "Invitation renvoyée à {{email}}.",
+    "saved": "Compte de {{name}} enregistré.",
+    "reactivated": "Compte de {{name}} réactivé.",
+    "confirm": {
+      "deactivate": {
+        "title": "Désactiver le compte de {{name}} ?",
+        "text": "{{email}} ne pourra plus se connecter. Ses réunions et ses comptes rendus sont conservés ; vous pourrez réactiver le compte à tout moment.",
+        "confirm": "Désactiver",
+        "done": "Compte de {{name}} désactivé."
+      },
+      "cancelInvite": {
+        "title": "Annuler l'invitation de {{name}} ?",
+        "text": "Le lien envoyé à {{email}} ne fonctionnera plus et le compte sera supprimé.",
+        "confirm": "Annuler l'invitation",
+        "done": "Invitation de {{name}} annulée."
+      }
+    },
+    "dialog": {
+      "inviteTitle": "Inviter un utilisateur",
+      "inviteText": "La personne reçoit un e-mail pour créer son mot de passe. Elle pourra se connecter après avoir accepté l'invitation.",
+      "editTitle": "Modifier le compte",
+      "editText": "Nom, adresse e-mail et rôle de la personne.",
+      "fullName": "Nom complet",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "prenom.nom@videosynthese.com",
+      "role": "Rôle",
+      "roleHelp": {
+        "redacteur": "Enregistre, relit et valide les comptes rendus, recherche et suit les actions.",
+        "admin": "Tous les droits d'un rédacteur, plus les utilisateurs, le glossaire, les synthèses et le tableau de bord."
+      },
+      "selfRole": "Vous ne pouvez pas changer votre propre rôle : demandez à un autre administrateur.",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "send": "Envoyer l'invitation",
+      "errors": {
+        "fullName": "Indiquez le nom de la personne.",
+        "emailRequired": "Indiquez une adresse e-mail.",
+        "emailInvalid": "Cette adresse e-mail n'est pas valide.",
+        "emailTaken": "Un compte utilise déjà cette adresse e-mail."
+      }
+    }
+  },
+  "glossary": {
+    "description": "Abréviations partagées par toutes les réunions. Les termes détectés sont soulignés dans les blocs, avec leur sens au survol.",
+    "add": "Ajouter un terme",
+    "search": "Rechercher un terme",
+    "toConfirm_one": "{{count}} détecté par l'IA à confirmer",
+    "toConfirm_other": "{{count}} détectés par l'IA à confirmer",
+    "count_one": "{{count}} terme",
+    "count_other": "{{count}} termes",
+    "meetings_one": "{{count}} réunion",
+    "meetings_other": "{{count}} réunions",
+    "loading": "Chargement du glossaire…",
+    "loadError": "Impossible de charger le glossaire.",
+    "error": "L'opération a échoué. Réessayez.",
+    "caption": "Abréviations du glossaire, avec leur sens, leurs usages et leur statut",
+    "columns": {
+      "term": "Abréviation",
+      "meaning": "Signification",
+      "meetings": "Réunions",
+      "uses": "Usages",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "editLabel": "Modifier {{term}}",
+    "reviewLabel": "Vérifier et confirmer {{term}}",
+    "preview": "Aperçu",
+    "quoteStart": "Dans un bloc : « ",
+    "quoteEnd": " »",
+    "empty": {
+      "title": "Aucun terme",
+      "text": "Aucune abréviation ne correspond à cette recherche.",
+      "none": "Le glossaire est vide. Ajoutez un terme ou laissez l'IA en détecter pendant vos réunions.",
+      "allConfirmed": "Tous les termes du glossaire sont confirmés.",
+      "showAll": "Afficher tous les termes"
+    },
+    "dialog": {
+      "term": "Abréviation",
+      "termHint": "Majuscules et minuscules comptent : le terme est reconnu tel qu'il est écrit ici.",
+      "definition": "Signification",
+      "definitionPlaceholder": "Ex. : Retour sur investissement",
+      "cancel": "Annuler",
+      "add": {
+        "title": "Ajouter un terme",
+        "text": "Il sera souligné dans les blocs de toutes les réunions.",
+        "submit": "Ajouter",
+        "done": "{{term}} ajouté au glossaire."
+      },
+      "edit": {
+        "title": "Modifier le terme",
+        "text": "Le changement est visible dans toutes les réunions.",
+        "submit": "Enregistrer",
+        "done": "{{term}} enregistré."
+      },
+      "confirm": {
+        "title": "Confirmer un terme détecté par l'IA",
+        "text": "Vérifiez la signification proposée, corrigez-la si besoin, puis confirmez.",
+        "submit": "Confirmer",
+        "done": "{{term}} confirmé."
+      },
+      "errors": {
+        "term": "Saisissez l'abréviation.",
+        "definition": "Saisissez la signification.",
+        "taken": "Cette abréviation est déjà dans le glossaire."
+      }
+    },
+    "delete": {
+      "title": "Supprimer {{term}} du glossaire ?",
+      "text": "Le terme ne sera plus souligné dans les blocs et l'IA ne le proposera plus. Le texte des comptes rendus ne change pas.",
+      "confirm": "Supprimer",
+      "done": "{{term}} supprimé du glossaire."
+    }
+  },
+  "notifications": {
+    "labelNew_one": "Notifications : {{count}} nouvelle",
+    "labelNew_other": "Notifications : {{count}} nouvelles",
+    "loading": "Chargement…",
+    "error": "Impossible de charger les notifications.",
+    "empty": "Rien à signaler pour l'instant.",
+    "manage": "Régler les notifications",
+    "kinds": {
+      "toReview_one": "{{count}} bloc à relire",
+      "toReview_other": "{{count}} blocs à relire",
+      "failed": "Le traitement a échoué",
+      "overdueActions_one": "Action en retard de {{count}} jour",
+      "overdueActions_other": "Action en retard de {{count}} jours",
+      "glossary_one": "{{count}} terme du glossaire à confirmer",
+      "glossary_other": "{{count}} termes du glossaire à confirmer"
+    }
+  },
+  "settings": {
+    "description": "Votre profil, la langue et vos préférences d'enregistrement.",
+    "save": "Enregistrer",
+    "saved": "Paramètres enregistrés.",
+    "error": "L'enregistrement a échoué. Réessayez.",
+    "cancel": "Annuler",
+    "sections": "Sections des paramètres",
+    "tabs": {
+      "profile": "Profil",
+      "language": "Langue",
+      "notifications": "Notifications",
+      "recording": "Enregistrement et confidentialité"
+    },
+    "profile": {
+      "changePhoto": "Changer la photo",
+      "removePhoto": "Retirer",
+      "fullName": "Nom complet",
+      "email": "Adresse e-mail",
+      "role": "Rôle",
+      "roleHint": "Seul un administrateur peut changer un rôle.",
+      "errors": {
+        "photo": "Ce fichier n'est pas une image lisible.",
+        "fullName": "Saisissez votre nom.",
+        "email": "Saisissez une adresse e-mail valide.",
+        "emailTaken": "Un autre compte utilise déjà cette adresse e-mail."
+      }
+    },
+    "password": {
+      "title": "Changer le mot de passe",
+      "text": "Vous utiliserez le nouveau mot de passe à la prochaine connexion.",
+      "current": "Mot de passe actuel",
+      "next": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "hint": "{{min}} caractères minimum.",
+      "submit": "Changer",
+      "done": "Mot de passe changé.",
+      "errors": {
+        "current": "Saisissez votre mot de passe actuel.",
+        "wrong": "Le mot de passe actuel est incorrect.",
+        "length": "Choisissez au moins {{min}} caractères.",
+        "same": "Choisissez un mot de passe différent de l'actuel.",
+        "confirm": "Les deux mots de passe sont différents."
+      }
+    },
+    "language": {
+      "title": "Langue de l'interface",
+      "text": "L'interface est en français par défaut. Le changement s'applique tout de suite."
+    },
+    "notifications": {
+      "text": "Choisissez ce que la cloche vous signale.",
+      "toReview": {
+        "title": "Réunions à relire",
+        "text": "Quand un compte rendu contient des blocs à valider."
+      },
+      "failed": {
+        "title": "Traitements en échec",
+        "text": "Quand l'analyse d'un enregistrement n'a pas abouti."
+      },
+      "overdueActions": {
+        "title": "Actions en retard",
+        "text": "Quand l'échéance d'une action est dépassée."
+      },
+      "glossary": {
+        "title": "Termes à confirmer",
+        "text": "Quand l'IA détecte une nouvelle abréviation."
+      }
+    },
+    "recording": {
+      "title": "Enregistrement et confidentialité par défaut",
+      "aiDraft": {
+        "title": "Rédiger les blocs en direct avec l'IA",
+        "text": "Les blocs sont proposés pendant l'enregistrement et restent « À relire »."
+      },
+      "askConsent": {
+        "title": "Demander le consentement",
+        "text": "Une confirmation est exigée avant chaque enregistrement (RGPD).",
+        "warning": "Sans ce rappel, il vous revient d'informer les participants avant d'enregistrer : la loi l'exige toujours."
+      },
+      "deleteAudio": {
+        "title": "Supprimer l'audio après validation",
+        "text": "Seuls le compte rendu validé et la transcription sont gardés."
+      },
+      "keepFor": "Conserver les enregistrements pendant",
+      "months_one": "{{count}} mois",
+      "months_other": "{{count}} mois"
+    },
+    "leave": {
+      "title": "Quitter sans enregistrer ?",
+      "text": "Vos changements seront perdus.",
+      "stay": "Rester sur la page",
+      "confirm": "Quitter"
+    }
   }
 }

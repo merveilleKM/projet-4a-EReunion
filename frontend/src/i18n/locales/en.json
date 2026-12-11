@@ -2,9 +2,7 @@
   "common": {
     "appName": "E-reunion",
     "close": "Close",
-    "skipToContent": "Skip to content",
-    "comingSoon": "Screen under development",
-    "useCase": "Use case"
+    "skipToContent": "Skip to content"
   },
   "roles": {
     "admin": "Admin",
@@ -23,7 +21,8 @@
     "users": "Users",
     "glossary": "Glossary",
     "settings": "Settings",
-    "logout": "Log out"
+    "logout": "Log out",
+    "profile": "My profile"
   },
   "topbar": {
     "searchLabel": "Global search",
@@ -32,27 +31,86 @@
     "notifications": "Notifications"
   },
   "pages": {
-    "login": { "title": "Sign in", "uc": "Authentication and roles (E1)" },
-    "meetings": { "title": "Meetings", "description": "Record a meeting live, or import an existing recording.", "uc": "UC1" },
-    "newMeeting": { "title": "New meeting", "uc": "UC1, triggers UC10" },
-    "ready": { "title": "Ready to record", "uc": "UC1 (live capture)" },
-    "live": { "title": "Live meeting", "uc": "UC1 + UC10" },
-    "finalizing": { "title": "Finalizing", "uc": "UC10" },
-    "review": { "title": "Meeting review", "uc": "UC2, UC8" },
-    "editBlock": { "title": "Edit block", "uc": "UC2, UC4" },
-    "assignSpeaker": { "title": "Assign speaker", "uc": "UC3" },
-    "search": { "title": "Search", "uc": "UC5" },
-    "syntheses": { "title": "Syntheses", "uc": "UC7" },
-    "actions": { "title": "Actions & decisions", "uc": "UC6" },
-    "dashboard": { "title": "Dashboard", "uc": "UC7" },
-    "users": { "title": "Users", "uc": "UC9" },
-    "glossary": { "title": "Glossary", "uc": "Abbreviation glossary" },
-    "settings": { "title": "Settings", "uc": "Cross-cutting (language, GDPR)" }
+    "login": {
+      "title": "Sign in"
+    },
+    "meetings": {
+      "title": "Meetings",
+      "description": "Record a meeting live, or import an existing recording."
+    },
+    "newMeeting": {
+      "title": "New meeting"
+    },
+    "ready": {
+      "title": "Ready to record"
+    },
+    "live": {
+      "title": "Live meeting"
+    },
+    "finalizing": {
+      "title": "Finalizing"
+    },
+    "review": {
+      "title": "Meeting review"
+    },
+    "editBlock": {
+      "title": "Edit block"
+    },
+    "assignSpeaker": {
+      "title": "Assign speaker"
+    },
+    "search": {
+      "title": "Search"
+    },
+    "syntheses": {
+      "title": "Syntheses"
+    },
+    "actions": {
+      "title": "Actions & decisions"
+    },
+    "dashboard": {
+      "title": "Dashboard"
+    },
+    "users": {
+      "title": "Users"
+    },
+    "glossary": {
+      "title": "Glossary"
+    },
+    "settings": {
+      "title": "Settings"
+    }
   },
   "login": {
-    "demo": "Demo sign-in (temporary)",
-    "asAdmin": "Enter as admin",
-    "asEditor": "Enter as editor"
+    "title": "Sign in",
+    "subtitle": "Welcome back. Use your work account.",
+    "email": "Email",
+    "emailPlaceholder": "name@company.com",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "forgotHelp": "Contact your administrator to reset your password.",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "Incorrect email or password.",
+      "unknown": "Sign-in failed. Please try again.",
+      "inactive": "This account is not active (deactivated or invite not accepted yet). Contact your administrator."
+    },
+    "demo": "Demo: olivier.mogonel@videosynthese.com (admin) or alice.dupont@videosynthese.com (editor), password \"demo\".",
+    "hero": {
+      "title": "Turn every meeting into structured, searchable minutes — live.",
+      "text": "Start the recording when the meeting begins: E-reunion transcribes, recognises who is speaking and builds the minutes block by block while you talk.",
+      "feature1": "Live transcription and blocks while you talk",
+      "feature2": "Speakers detected, named in one click",
+      "feature3": "AI proposes, you validate — nothing counts until you do"
+    },
+    "footer": "VideoSynthese · E-reunion © 2026"
   },
   "notFound": {
     "title": "Page not found",
@@ -62,5 +120,1144 @@
   "forbidden": {
     "title": "Restricted access",
     "text": "This page is restricted to administrators."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{n}}"
+  },
+  "meetings": {
+    "import": "Import recording",
+    "new": "New meeting",
+    "open": "Open",
+    "delete": "Delete",
+    "actionsFor": "Actions for \"{{title}}\"",
+    "agenda_one": "Agenda · {{count}} item",
+    "agenda_other": "Agenda · {{count}} items",
+    "loading": "Loading meetings",
+    "loadError": "Meetings could not be loaded.",
+    "retry": "Retry",
+    "showing_one": "Showing {{from}}–{{to}} of {{count}} meeting",
+    "showing_other": "Showing {{from}}–{{to}} of {{count}} meetings",
+    "deleted": "Meeting deleted",
+    "deleteFailed": "Deletion failed",
+    "deleteDialog": {
+      "title": "Delete this meeting?",
+      "text": "\"{{title}}\" will be deleted with its video, transcript and blocks. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "empty": {
+      "title": "No meetings",
+      "text": "No meeting matches these filters.",
+      "reset": "Reset filters"
+    },
+    "live": {
+      "label": "Recording in progress",
+      "title": "{{title}} is being recorded",
+      "details": "{{speakers}} speakers · {{blocks}} blocks drafted · started by {{by}}",
+      "open": "Open live view"
+    },
+    "filters": {
+      "text": "Filter by title or participant",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "period": "Period",
+      "periods": {
+        "all": "All dates",
+        "1m": "Last month",
+        "3m": "Last 3 months",
+        "6m": "Last 6 months",
+        "12m": "Last 12 months"
+      },
+      "source": "Source",
+      "allSources": "Live & imported"
+    },
+    "view": {
+      "label": "View",
+      "list": "List view",
+      "grid": "Grid view"
+    },
+    "columns": {
+      "meeting": "Meeting",
+      "date": "Date",
+      "duration": "Duration",
+      "participants": "Participants",
+      "source": "Source",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "source": {
+      "live": "Live recording",
+      "import": "Imported file"
+    },
+    "status": {
+      "recording": "Recording",
+      "scheduled": "Scheduled",
+      "finalizing": "Finalising · {{progress}}%",
+      "to_review_one": "To review · {{count}} block",
+      "to_review_other": "To review · {{count}} blocks",
+      "validated": "Validated",
+      "failed": "Failed"
+    },
+    "statusName": {
+      "recording": "Recording",
+      "scheduled": "Scheduled",
+      "finalizing": "Finalising",
+      "to_review": "To review",
+      "validated": "Validated",
+      "failed": "Failed"
+    }
+  },
+  "languages": {
+    "fr": "French",
+    "en": "English",
+    "es": "Spanish",
+    "de": "German"
+  },
+  "newMeeting": {
+    "stepOf": "Step {{step}} of {{total}}",
+    "stepsLabel": "Creation steps",
+    "steps": {
+      "details": {
+        "name": "Details",
+        "hint": "describe the meeting."
+      },
+      "participants": {
+        "name": "Participants",
+        "hint": "choose who is invited."
+      },
+      "documents": {
+        "name": "Documents",
+        "hint": "add reference documents."
+      },
+      "capture": {
+        "name": "Capture",
+        "hint": "choose how the meeting will be captured."
+      }
+    },
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "saveScheduled": "Save as scheduled",
+    "toAudioCheck": "Continue to audio check",
+    "startImport": "Import and process",
+    "details": {
+      "title": "Meeting title",
+      "titlePlaceholder": "E.g. Weekly steering committee",
+      "date": "Date",
+      "time": "Time",
+      "agenda": "Agenda",
+      "agendaHint": "One item per line (optional).",
+      "agendaPlaceholder": "Launch budget\nDelivery schedule"
+    },
+    "participants": {
+      "legend": "Who is attending?",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "search": "Search for a person",
+      "none": "No one found."
+    },
+    "documents": {
+      "intro": "Add documents useful for the meeting (optional). They can be linked to the minutes blocks.",
+      "add": "Add documents",
+      "formats": "PDF, Word, PowerPoint, Excel or text",
+      "remove": "Remove {{name}}"
+    },
+    "capture": {
+      "participants_one": "{{count}} participant",
+      "participants_other": "{{count}} participants",
+      "documents_one": "{{count}} reference document",
+      "documents_other": "{{count}} reference documents",
+      "edit": "Edit",
+      "question": "How will this meeting be captured?",
+      "live": {
+        "title": "Record live during the meeting",
+        "recommended": "Recommended",
+        "text": "Start the recording when the meeting begins. E-reunion transcribes, detects who is speaking and drafts the blocks while you talk."
+      },
+      "audio": {
+        "label": "Audio source",
+        "room": "Room microphone",
+        "app": "Meeting app audio",
+        "both": "Both",
+        "hint": "“Meeting app audio” captures the sound of a Teams, Zoom or Meet tab."
+      },
+      "spokenLanguage": "Spoken language",
+      "minutesLanguage": "Minutes language",
+      "ai": "Draft blocks live with AI",
+      "aiBadge": "You validate later",
+      "import": {
+        "title": "Import a recording",
+        "text": "The meeting already took place? Upload the audio or video file (MP4, MOV, WebM, MP3, WAV · max 2 GB). Processing starts automatically.",
+        "choose": "Choose a file",
+        "change": "Change file"
+      }
+    },
+    "errors": {
+      "title": "Enter a title.",
+      "date": "Choose a date.",
+      "time": "Choose a time.",
+      "participants": "Select at least one participant.",
+      "importFile": "Choose the file to import.",
+      "importSize": "The file is larger than 2 GB."
+    },
+    "done": {
+      "scheduled": "Meeting scheduled",
+      "imported": "Import started: processing",
+      "error": "The meeting could not be created"
+    }
+  },
+  "ready": {
+    "loading": "Loading meeting",
+    "loadError": "The meeting could not be loaded.",
+    "notFound": {
+      "title": "Meeting not found",
+      "text": "This meeting does not exist or has been deleted.",
+      "back": "Back to meetings"
+    },
+    "breadcrumb": "Breadcrumb",
+    "expected_one": "{{count}} participant expected",
+    "expected_other": "{{count}} participants expected",
+    "agendaItems_one": "{{count}} agenda item",
+    "agendaItems_other": "{{count}} agenda items",
+    "scheduledAt": "Scheduled · {{time}}",
+    "cancel": "Cancel",
+    "editMeeting": "Edit meeting",
+    "start": "Start recording",
+    "startHint": "Click the button or press Space when the meeting starts. You can pause, mark a decision or add a note at any time.",
+    "startError": "Recording could not be started. Please try again.",
+    "audio": {
+      "title": "Audio check",
+      "status": {
+        "idle": "Microphone not tested",
+        "requesting": "Waiting for permission…",
+        "listening": "No sound detected yet",
+        "ok": "✓ Signal OK — we can hear you",
+        "denied": "Microphone unavailable",
+        "unsupported": "Test unavailable"
+      },
+      "help": {
+        "denied": "Allow microphone access in your browser, then run the test again.",
+        "unsupported": "This browser cannot access the microphone (the page must use https or localhost)."
+      },
+      "test": "Test microphone",
+      "stopTest": "Stop test",
+      "microphone": "Microphone",
+      "defaultMic": "Default microphone",
+      "micN": "Microphone {{n}}",
+      "level": "Input level",
+      "tip": "Tip: place the laptop in the middle of the table. In a hybrid meeting, choose “Both” to also capture remote speakers."
+    },
+    "options": {
+      "title": "Live transcription",
+      "spoken": "Spoken:",
+      "aiBadge": "AI",
+      "draft": {
+        "title": "Draft blocks live",
+        "text": "New block at each change of speaker or topic."
+      },
+      "figures": {
+        "title": "Check figures",
+        "text": "Amounts and % said aloud are compared to the reference files."
+      },
+      "abbreviations": {
+        "title": "Detect abbreviations",
+        "text": "Acronyms are underlined and added to the glossary."
+      },
+      "subtitles": {
+        "title": "Show live subtitles",
+        "text": "Large captions for participants who need them."
+      },
+      "aiNote": "Everything drafted by AI stays “To review” and is not counted until a person validates it."
+    },
+    "consent": {
+      "title": "Recording consent",
+      "text": "Tell participants the meeting is recorded and transcribed, and how long it is kept (GDPR).",
+      "check": "All participants have been informed",
+      "error": "Confirm that participants have been informed before starting the recording.",
+      "keepFor_one": "The recording is kept for {{count}} month.",
+      "keepFor_other": "The recording is kept for {{count}} months."
+    },
+    "participants": {
+      "title": "Expected participants ({{count}})",
+      "text": "Voices are matched to them during or after the meeting.",
+      "add": "Add",
+      "addLabel": "Add a participant",
+      "none": "Everyone in the directory is already invited.",
+      "empty": "No participants yet.",
+      "added": "{{name}} was added"
+    },
+    "agenda": {
+      "title": "Agenda",
+      "empty": "No agenda items."
+    },
+    "documents": {
+      "title": "Reference documents",
+      "empty": "No documents attached.",
+      "types": {
+        "excel": "Excel",
+        "pdf": "PDF",
+        "powerpoint": "PowerPoint",
+        "word": "Word",
+        "other": "File"
+      }
+    },
+    "edit": {
+      "title": "Edit meeting",
+      "text": "Changes are visible to all participants.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Meeting updated",
+      "error": "The change could not be saved"
+    }
+  },
+  "live": {
+    "loading": "Loading live meeting",
+    "loadError": "The live meeting could not be loaded.",
+    "barLabel": "Recording in progress",
+    "rec": "REC",
+    "paused": "Paused",
+    "elapsed": "Recorded time",
+    "source": {
+      "room": "Room mic",
+      "app": "Meeting app audio",
+      "both": "Room + app"
+    },
+    "languages": "{{from}} → {{to}} minutes",
+    "speakers_one": "{{count}} speaker",
+    "speakers_other": "{{count}} speakers",
+    "pause": "Pause",
+    "resume": "Resume",
+    "markDecision": "Mark decision",
+    "addNote": "Add note",
+    "stop": "Stop & finish",
+    "pausedToast": "Recording paused",
+    "resumed": "Recording resumed",
+    "decisionMarked": "Decision marked on the {{time}} block",
+    "decisionRemoved": "Decision removed",
+    "noBlock": "There is no block to mark yet.",
+    "transcript": {
+      "title": "Live transcript",
+      "auto": "Auto",
+      "subtitles": "Subtitles",
+      "empty": "The transcript will appear here as soon as someone speaks."
+    },
+    "speakersPanel": {
+      "title": "Speakers detected ({{count}})",
+      "talkTime": "Talk time",
+      "assign": "Assign to participant",
+      "assignTo": "Who is {{label}}?",
+      "assigned": "{{label}} is now {{name}}",
+      "empty": "No speakers detected yet.",
+      "none": "All participants are already identified."
+    },
+    "minutes": {
+      "title": "Minutes · Blocks ({{count}})",
+      "draftedLive": "Drafted live",
+      "addBlock": "Block",
+      "filter": "Filter blocks by theme",
+      "all": "All {{count}}",
+      "now": "now",
+      "states": {
+        "validated": "Validated",
+        "aiReview": "AI · To review",
+        "live": "Writing…",
+        "decision": "Decision marked",
+        "note": "Note"
+      },
+      "empty": "Blocks drafted by AI will appear here.",
+      "aiOff": "AI drafting is turned off: add your blocks manually.",
+      "noMatch": "No blocks for this theme."
+    },
+    "alerts": {
+      "figureTitle": "Figure gap detected · {{said}} announced",
+      "figureText": "{{file}} says {{reference}} (gap {{gap}}). Check it after the meeting.",
+      "abbreviation": "New abbreviation “{{term}}” — added to the glossary (to confirm)"
+    },
+    "add": {
+      "noteTitle": "Add a note",
+      "blockTitle": "Add a block",
+      "text": "Placed at {{time}} in the minutes.",
+      "label": "Text",
+      "theme": "Theme",
+      "noTheme": "No theme",
+      "required": "Enter some text.",
+      "save": "Add",
+      "cancel": "Cancel",
+      "noteAdded": "Note added",
+      "blockAdded": "Block added"
+    },
+    "stopDialog": {
+      "title": "Stop the recording?",
+      "text": "The meeting lasted {{duration}} ({{blocks}} blocks). Recording stops and the AI finalizes the minutes; you can then review each block.",
+      "confirm": "Stop & finish",
+      "cancel": "Keep recording",
+      "error": "The recording could not be stopped. Please try again."
+    }
+  },
+  "themes": {
+    "budget": "Budget",
+    "marketing": "Marketing",
+    "logistics": "Logistics",
+    "planning": "Planning",
+    "staffing": "Staffing",
+    "risks": "Risks"
+  },
+  "finalizing": {
+    "loading": "Loading processing status",
+    "loadError": "The processing status could not be loaded.",
+    "savedTitle": "Recording saved — {{duration}} captured",
+    "importedTitle": "Recording imported",
+    "doneTitle": "Minutes ready to review",
+    "failedTitle": "Processing failed",
+    "failedText": "The AI could not process this file (unreadable format or sound too low). You can restart processing; the original recording is kept.",
+    "blocksDrafted_one": "{{count}} block drafted live",
+    "blocksDrafted_other": "{{count}} blocks drafted live",
+    "inProgress": "Final pass in progress",
+    "doneLabel": "Processing complete",
+    "state": {
+      "done": "done",
+      "active": "in progress",
+      "pending": "waiting"
+    },
+    "steps": {
+      "audio": {
+        "title": "Audio saved securely",
+        "text": "Encrypted copy stored on the server",
+        "textImport": "File imported and encrypted copy stored on the server"
+      },
+      "transcript": {
+        "title": "Transcript completed",
+        "text": "Final high-accuracy pass on the full audio"
+      },
+      "speakers": {
+        "title": "Speakers re-checked",
+        "text": "Merging voices detected twice"
+      },
+      "blocks": {
+        "title": "Blocks & summary draft",
+        "text": "Topics refined, key points and decisions"
+      },
+      "figures": {
+        "title": "Figures check",
+        "text_one": "Compared with {{count}} reference document",
+        "text_other": "Compared with {{count}} reference documents"
+      }
+    },
+    "leaveHint": "You can leave this page: you will be notified when the minutes are ready to review.",
+    "readyToast": "The minutes are ready to review",
+    "back": "Back to meetings",
+    "reviewNow": "Start reviewing now",
+    "review": "Review the minutes",
+    "retry": "Restart processing",
+    "retryError": "Processing could not be restarted. Please try again."
+  },
+  "review": {
+    "loading": "Loading the minutes",
+    "loadError": "The minutes could not be loaded.",
+    "saveError": "The block could not be saved",
+    "source": {
+      "live": "recorded live",
+      "import": "imported recording"
+    },
+    "blocksCount_one": "{{count}} block",
+    "blocksCount_other": "{{count}} blocks",
+    "blocks": "Blocks ({{count}})",
+    "filterBlocks": "Filter blocks",
+    "all": "All",
+    "toReview": "To review ({{count}})",
+    "noBlocks": "No blocks match these filters.",
+    "gap": "gap {{gap}}",
+    "processing": "The AI is still finalizing the minutes ({{progress}}%). You can already review the blocks drafted live.",
+    "followProcessing": "Follow processing",
+    "player": {
+      "position": "Position in the recording",
+      "play": "Play",
+      "pause": "Pause",
+      "rate": "Playback speed: {{rate}}×",
+      "subtitles": "Subtitles",
+      "mute": "Mute",
+      "fullscreen": "Full screen"
+    },
+    "tabs": {
+      "label": "Meeting analysis",
+      "speakers": "Speakers",
+      "glossary": "Glossary ({{count}})",
+      "references": "References ({{count}})",
+      "figures_one": "Figures ({{count}} gap)",
+      "figures_other": "Figures ({{count}} gaps)",
+      "actions": "Actions ({{count}})"
+    },
+    "interventions_one": "{{count}} intervention",
+    "interventions_other": "{{count}} interventions",
+    "glossaryStatus": {
+      "confirmed": "Confirmed",
+      "to_confirm": "To confirm"
+    },
+    "noDefinition": "Definition to complete",
+    "figureRow": "{{said}} announced · {{file}} says {{reference}}",
+    "empty": {
+      "glossary": "No abbreviations detected.",
+      "references": "No block is linked to a document.",
+      "figures": "No figure gaps detected.",
+      "actions": "No actions detected."
+    },
+    "export": {
+      "button": "Export",
+      "md": "Markdown (.md)",
+      "txt": "Plain text (.txt)",
+      "done": "Minutes exported",
+      "blocks": "Minutes",
+      "actions": "Actions"
+    },
+    "validate": {
+      "button": "Validate meeting",
+      "validated": "Meeting validated",
+      "title": "Validate the meeting?",
+      "text_one": "{{count}} block proposed by the AI has not been reviewed yet. By validating, it will be considered reviewed and the minutes will be closed.",
+      "text_other": "{{count}} blocks proposed by the AI have not been reviewed yet. By validating, they will be considered reviewed and the minutes will be closed.",
+      "cancel": "Keep reviewing",
+      "confirm": "Validate all and close",
+      "done": "Meeting validated",
+      "error": "Validation failed. Please try again."
+    }
+  },
+  "editBlock": {
+    "title": "Edit block",
+    "subtitle": "{{title}} · block {{index}} of {{total}}",
+    "aiBanner": "Proposed by AI — listen, correct, then validate.",
+    "validatedBanner": "Block reviewed and validated. You can still correct it.",
+    "readOnly": "Meeting validated: the minutes can no longer be edited.",
+    "validate": "Validate block",
+    "start": "Start",
+    "end": "End",
+    "now": "Now",
+    "nowHint": "End = player position ({{time}})",
+    "speaker": "Speaker",
+    "theme": "Theme",
+    "noTheme": "No theme",
+    "unknownSpeaker": "{{label}} is an unidentified voice.",
+    "assignSpeaker": "Assign to a participant",
+    "summary": "Summary",
+    "summaryPlaceholder": "One sentence that sums up the block",
+    "text": "Text",
+    "abbrevDone_one": "{{count}} abbreviation expanded from the glossary.",
+    "abbrevDone_other": "{{count}} abbreviations expanded from the glossary.",
+    "abbrevNone": "No glossary abbreviation to expand.",
+    "editor": {
+      "toolbar": "Text formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "list": "Bulleted list",
+      "link": "Link",
+      "abbrev": "Aa Abbrev.",
+      "abbrevHint": "Expand glossary abbreviations",
+      "boldText": "bold text",
+      "italicText": "italic text",
+      "item": "item",
+      "linkText": "link text"
+    },
+    "errors": {
+      "time": "Invalid time (hh:mm:ss format).",
+      "order": "The end must be after the start.",
+      "duration": "Past the end of the meeting ({{time}}).",
+      "text": "The block text cannot be empty."
+    },
+    "references": {
+      "title": "References ({{count}})",
+      "add": "Add reference",
+      "document": "Document",
+      "location": "Location",
+      "locationPlaceholder": "p. 4, cell C12…",
+      "confirm": "Add",
+      "cancel": "Cancel",
+      "remove": "Remove reference {{name}}",
+      "required": "Enter the document."
+    },
+    "comments": {
+      "title": "Comments ({{count}})",
+      "placeholder": "Write a comment…",
+      "send": "Post comment"
+    },
+    "delete": "Delete block",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Block saved",
+    "validated": "Block validated",
+    "deleted": "Block deleted",
+    "error": "Could not save. Please try again.",
+    "deleteDialog": {
+      "title": "Delete this block?",
+      "text": "The block, its references and its comments will be deleted. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "discardDialog": {
+      "title": "Discard changes?",
+      "text": "Your changes to this block will not be saved.",
+      "cancel": "Keep editing",
+      "confirm": "Discard"
+    },
+    "assigned": "{{label}} was assigned to {{name}} — all their blocks were updated."
+  },
+  "assignSpeaker": {
+    "title": "Who is {{label}}?",
+    "subtitle_one": "{{count}} block · {{time}} of talk time",
+    "subtitle_other": "{{count}} blocks · {{time}} of talk time",
+    "sample": {
+      "label": "Listen to a 10-s sample",
+      "play": "Listen to a 10-s sample of this voice",
+      "pause": "Pause the sample",
+      "quote": "“{{text}}”"
+    },
+    "participants": "Assign to a participant",
+    "newParticipant": "New participant",
+    "merge": "Or merge with another detected speaker",
+    "mergePlaceholder": "Choose a speaker…",
+    "allBlocks_one": "The block of {{label}} will be updated.",
+    "allBlocks_other": "All {{count}} blocks of {{label}} will be updated at once.",
+    "cancel": "Cancel",
+    "assign": "Assign",
+    "done": "{{label}} assigned to {{name}}",
+    "error": "Could not assign. Please try again."
+  },
+  "search": {
+    "description": "Find a keyword — or an idea said with other words — across all meetings.",
+    "label": "Search the minutes",
+    "placeholder": "E.g. supplier delay, TV budget…",
+    "submit": "Search",
+    "mode": {
+      "label": "Search type",
+      "notion": "Keyword + notion",
+      "keyword": "Keyword only"
+    },
+    "filters": {
+      "label": "Filters",
+      "speaker": "Speaker",
+      "allSpeakers": "All speakers",
+      "theme": "Theme",
+      "allThemes": "All themes",
+      "meeting": "Meeting",
+      "allMeetings": "All meetings",
+      "clear": "Clear filters"
+    },
+    "results": "Results",
+    "loading": "Searching",
+    "error": "The search failed.",
+    "summary_one": "{{count}} result · {{exact}} exact match · {{similar}} with a similar meaning",
+    "summary_other": "{{count}} results · {{exact}} exact matches · {{similar}} with a similar meaning",
+    "summaryKeyword_one": "{{count}} result",
+    "summaryKeyword_other": "{{count}} results",
+    "exact": "Exact match",
+    "similar": "Similar meaning",
+    "play": "Play at {{time}}",
+    "openBlock": "Open block",
+    "start": {
+      "title": "What are you looking for?",
+      "text": "Type a keyword, a name or an idea. In “Keyword + notion” mode, the AI also finds passages that say the same thing with other words."
+    },
+    "none": {
+      "title": "No results for “{{q}}”",
+      "text": "Try other words, widen the period or remove filters.",
+      "tryNotion": "Also search by meaning"
+    },
+    "notions": {
+      "title": "Related notions",
+      "text": "Ideas close to your search, found by meaning:",
+      "none": "No related notion for this search."
+    },
+    "recent": {
+      "title": "Recent searches",
+      "clear": "Clear",
+      "none": "No recent searches."
+    }
+  },
+  "syntheses": {
+    "description": "Consolidated view by meeting, theme or speaker — built only from validated blocks.",
+    "generate": "Generate summary",
+    "generating": "Generating…",
+    "generated": "Summary generated: review it before validating.",
+    "writing_one": "The AI is writing the summary from {{count}} validated block…",
+    "writing_other": "The AI is writing the summary from {{count}} validated blocks…",
+    "axis": {
+      "label": "Summary by",
+      "meeting": "By meeting",
+      "theme": "By theme",
+      "speaker": "By speaker"
+    },
+    "target": {
+      "meeting": "Meeting",
+      "theme": "Theme",
+      "speaker": "Speaker"
+    },
+    "title_one": "{{target}} — {{count}} meeting",
+    "title_other": "{{target}} — {{count}} meetings",
+    "sourceCount_one": "{{count}} source block",
+    "sourceCount_other": "{{count}} source blocks",
+    "speakerCount_one": "{{count}} speaker",
+    "speakerCount_other": "{{count}} speakers",
+    "draft": "AI draft · not validated",
+    "draftEdited": "Edited draft · not validated",
+    "validatedBy": "Validated by {{name}} · {{date}}",
+    "edit": "Edit",
+    "validate": "Validate",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editHint": "Correct or remove points. An edited summary must be validated again.",
+    "itemLabel": "Point of the {{section}} section",
+    "removeItem": "Remove the point “{{text}}”",
+    "sections": {
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "questions": "Open questions"
+    },
+    "emptySection": "Nothing in the validated blocks.",
+    "listen": "Listen: {{title}}, {{moment}}",
+    "sources_one": "Source block ({{count}})",
+    "sources_other": "Source blocks ({{count}})",
+    "seeAll": "See all",
+    "seeLess": "See less",
+    "saved": "Summary saved",
+    "validatedToast": "Summary validated",
+    "error": "The operation failed. Please try again.",
+    "loading": "Loading the summary",
+    "loadError": "Could not load the summary.",
+    "none": {
+      "title": "No summary yet for “{{target}}”",
+      "text_one": "The AI can write it from the validated block of this selection.",
+      "text_other": "The AI can write it from the {{count}} validated blocks of this selection."
+    },
+    "noSources": {
+      "title": "No validated block for this selection",
+      "text": "Summaries only use reviewed and validated blocks. Validate blocks in the meeting review, or widen the period.",
+      "short": "No validated block."
+    },
+    "regenerate": {
+      "title": "Replace the current summary?",
+      "text": "The AI will write a new draft from the validated blocks. Your edits and the current validation will be lost.",
+      "confirm": "Generate again"
+    }
+  },
+  "actions": {
+    "description": "Everything decided in meetings, with an owner and a due date.",
+    "export": "Export",
+    "exported_one": "{{count}} action exported.",
+    "exported_other": "{{count}} actions exported.",
+    "new": "New action",
+    "loading": "Loading actions…",
+    "loadError": "Actions could not be loaded.",
+    "empty": {
+      "title": "No actions",
+      "text": "No action matches these filters. Change a filter or create an action from a decision."
+    },
+    "caption_one": "{{count}} action",
+    "caption_other": "{{count}} actions",
+    "filters": {
+      "status": "Filter by status",
+      "all": "All",
+      "owner": "Filter by owner",
+      "everyone": "Owner: everyone",
+      "meeting": "Filter by meeting",
+      "allMeetings": "All meetings"
+    },
+    "columns": {
+      "action": "Action",
+      "owner": "Owner",
+      "source": "Source",
+      "meeting": "Meeting",
+      "moment": "Moment",
+      "due": "Due date",
+      "status": "Status"
+    },
+    "status": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "overdue": "Overdue"
+    },
+    "overdueBy_one": "Overdue · {{count}} day",
+    "overdueBy_other": "Overdue · {{count}} days",
+    "changeStatus": "Change the status of “{{action}}”",
+    "statusChanged": "Status changed: {{status}}.",
+    "decisions": {
+      "title": "Latest decisions",
+      "badge": "Decision",
+      "seeAll": "See all ({{count}})",
+      "seeLess": "See less",
+      "none": "No validated decision yet.",
+      "createAction": "Create action"
+    },
+    "dialog": {
+      "editTitle": "Edit action",
+      "newTitle": "New action",
+      "text": "An action always has an owner; a due date is recommended.",
+      "saved": "Action saved.",
+      "created": "Action created.",
+      "deleted": "Action deleted.",
+      "error": "The action could not be saved. Try again.",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "save": "Save",
+      "create": "Create action",
+      "errors": {
+        "text": "Describe the action.",
+        "owner": "Choose an owner.",
+        "meeting": "Choose the meeting the action comes from."
+      },
+      "fields": {
+        "text": "Action",
+        "textPlaceholder": "E.g. send the signed quote to the client",
+        "owner": "Owner",
+        "ownerPlaceholder": "Choose a person",
+        "due": "Due date",
+        "status": "Status",
+        "meeting": "Source meeting",
+        "meetingLocked": "Set by where the action comes from.",
+        "meetingPlaceholder": "Choose a meeting"
+      }
+    }
+  },
+  "dashboard": {
+    "description": "Talk time, themes and trends across meetings.",
+    "validatedOnly": "Validated blocks only",
+    "loading": "Loading the dashboard…",
+    "loadError": "The dashboard could not be loaded.",
+    "empty": {
+      "title": "Nothing to analyse for this period",
+      "text": "No meeting in this period has a validated block. Validate minutes or widen the period.",
+      "allDates": "Show all dates"
+    },
+    "filters": {
+      "period": "Period",
+      "meeting": "Meeting",
+      "allMeetings": "All meetings"
+    },
+    "seeLess": "See less",
+    "stats": {
+      "meetings": "Meetings",
+      "hours": "Hours analysed",
+      "speakers": "Speakers",
+      "openActions": "Open actions",
+      "vsPrevious": "{{value}} vs previous period",
+      "withValidated": "with at least one validated block",
+      "perMeeting": "≈ {{value}} per meeting",
+      "identified": "identified participants",
+      "newSpeakers_one": "+{{count}} new",
+      "newSpeakers_other": "+{{count}} new",
+      "newSpeakers_zero": "no new speaker",
+      "overdue_one": "{{count}} overdue",
+      "overdue_other": "{{count}} overdue",
+      "overdue_zero": "none overdue"
+    },
+    "talk": {
+      "title": "Talk time by speaker",
+      "metric": "Talk time measure",
+      "total": "Total",
+      "average": "Average",
+      "max": "Max",
+      "help": {
+        "total": "Total talk time over the period.",
+        "average": "Average talk time per meeting.",
+        "max": "Longest talk time in a single meeting."
+      },
+      "detail": "{{name}} · total {{total}} · average {{average}} · max {{max}} · {{count}} meeting(s)",
+      "seeAll": "See all ({{count}})",
+      "none": "No talk time assigned to a participant."
+    },
+    "themes": {
+      "title": "Time by theme",
+      "total": "total",
+      "legend": "Split by theme, {{total}} in total",
+      "none": "No validated block has a theme."
+    },
+    "words": {
+      "title": "Most frequent words",
+      "legend": "Colour: theme of the word",
+      "detail": "{{word}} · {{count}} occurrence(s) · {{theme}}",
+      "occurrences_one": "{{count}} occurrence",
+      "occurrences_other": "{{count}} occurrences",
+      "none": "Not enough validated text yet."
+    },
+    "trend": {
+      "title": "“{{theme}}” across meetings",
+      "theme": "Tracked theme",
+      "point": "{{meeting}}, {{date}}: {{value}}",
+      "none": "This theme does not appear in any meeting of the period."
+    }
+  },
+  "users": {
+    "description": "Manage accounts and roles. Admins have every Writer right, plus users, syntheses and statistics.",
+    "invite": "Invite user",
+    "you": "you",
+    "now": "Now",
+    "never": "Never signed in",
+    "count_one": "{{count}} user",
+    "count_other": "{{count}} users",
+    "loading": "Loading users…",
+    "loadError": "Users could not be loaded.",
+    "error": "The operation failed. Try again.",
+    "empty": {
+      "title": "No users",
+      "text": "No account matches this search or these filters."
+    },
+    "caption": "Application accounts, with their role and status",
+    "filters": {
+      "search": "Search by name or email",
+      "role": "Filter by role",
+      "allRoles": "All roles",
+      "status": "Filter by status",
+      "allStatuses": "All statuses"
+    },
+    "columns": {
+      "user": "User",
+      "role": "Role",
+      "status": "Status",
+      "lastActive": "Last active",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Active",
+      "invited": "Pending invite",
+      "deactivated": "Deactivated"
+    },
+    "actions": {
+      "edit": "Edit",
+      "editLabel": "Edit {{name}}'s account",
+      "deactivate": "Deactivate",
+      "deactivateLabel": "Deactivate {{name}}'s account",
+      "reactivate": "Reactivate",
+      "reactivateLabel": "Reactivate {{name}}'s account",
+      "cancelInvite": "Cancel invite",
+      "cancelInviteLabel": "Cancel {{name}}'s invite",
+      "resend": "Resend invite"
+    },
+    "changeRole": "Change {{name}}'s role (currently {{role}})",
+    "roleChanged": "{{name}} is now {{role}}.",
+    "selfDeactivate": "You cannot deactivate your own account.",
+    "invited": "Invite sent to {{email}}.",
+    "resent": "Invite sent again to {{email}}.",
+    "saved": "{{name}}'s account saved.",
+    "reactivated": "{{name}}'s account reactivated.",
+    "confirm": {
+      "deactivate": {
+        "title": "Deactivate {{name}}'s account?",
+        "text": "{{email}} will no longer be able to sign in. Their meetings and minutes are kept; you can reactivate the account at any time.",
+        "confirm": "Deactivate",
+        "done": "{{name}}'s account deactivated."
+      },
+      "cancelInvite": {
+        "title": "Cancel {{name}}'s invite?",
+        "text": "The link sent to {{email}} will stop working and the account will be removed.",
+        "confirm": "Cancel invite",
+        "done": "{{name}}'s invite cancelled."
+      }
+    },
+    "dialog": {
+      "inviteTitle": "Invite user",
+      "inviteText": "They receive an email to create their password, and can sign in once they accept the invite.",
+      "editTitle": "Edit account",
+      "editText": "Name, email address and role.",
+      "fullName": "Full name",
+      "email": "Email address",
+      "emailPlaceholder": "firstname.lastname@videosynthese.com",
+      "role": "Role",
+      "roleHelp": {
+        "redacteur": "Records, reviews and validates minutes, searches and follows actions.",
+        "admin": "Every Writer right, plus users, glossary, syntheses and dashboard."
+      },
+      "selfRole": "You cannot change your own role: ask another admin.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "send": "Send invite",
+      "errors": {
+        "fullName": "Enter the person's name.",
+        "emailRequired": "Enter an email address.",
+        "emailInvalid": "This email address is not valid.",
+        "emailTaken": "An account already uses this email address."
+      }
+    }
+  },
+  "glossary": {
+    "description": "Abbreviations shared by all meetings. Detected terms are underlined in blocks, with their meaning on hover.",
+    "add": "Add term",
+    "search": "Search a term",
+    "toConfirm_one": "{{count}} detected by AI to confirm",
+    "toConfirm_other": "{{count}} detected by AI to confirm",
+    "count_one": "{{count}} term",
+    "count_other": "{{count}} terms",
+    "meetings_one": "{{count}} meeting",
+    "meetings_other": "{{count}} meetings",
+    "loading": "Loading glossary…",
+    "loadError": "Could not load the glossary.",
+    "error": "Something went wrong. Try again.",
+    "caption": "Glossary abbreviations with their meaning, uses and status",
+    "columns": {
+      "term": "Abbreviation",
+      "meaning": "Meaning",
+      "meetings": "Meetings",
+      "uses": "Uses",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "editLabel": "Edit {{term}}",
+    "reviewLabel": "Review and confirm {{term}}",
+    "preview": "Preview",
+    "quoteStart": "In a block: “",
+    "quoteEnd": "”",
+    "empty": {
+      "title": "No terms",
+      "text": "No abbreviation matches this search.",
+      "none": "The glossary is empty. Add a term, or let the AI detect some during your meetings.",
+      "allConfirmed": "Every term in the glossary is confirmed.",
+      "showAll": "Show all terms"
+    },
+    "dialog": {
+      "term": "Abbreviation",
+      "termHint": "Case matters: the term is recognised exactly as written here.",
+      "definition": "Meaning",
+      "definitionPlaceholder": "E.g. Return on investment",
+      "cancel": "Cancel",
+      "add": {
+        "title": "Add a term",
+        "text": "It will be underlined in the blocks of every meeting.",
+        "submit": "Add",
+        "done": "{{term}} added to the glossary."
+      },
+      "edit": {
+        "title": "Edit term",
+        "text": "The change applies to every meeting.",
+        "submit": "Save",
+        "done": "{{term}} saved."
+      },
+      "confirm": {
+        "title": "Confirm a term detected by AI",
+        "text": "Check the suggested meaning, correct it if needed, then confirm.",
+        "submit": "Confirm",
+        "done": "{{term}} confirmed."
+      },
+      "errors": {
+        "term": "Enter the abbreviation.",
+        "definition": "Enter the meaning.",
+        "taken": "This abbreviation is already in the glossary."
+      }
+    },
+    "delete": {
+      "title": "Delete {{term}} from the glossary?",
+      "text": "The term will no longer be underlined in blocks and the AI will not suggest it again. The text of the minutes does not change.",
+      "confirm": "Delete",
+      "done": "{{term}} deleted from the glossary."
+    }
+  },
+  "notifications": {
+    "labelNew_one": "Notifications: {{count}} new",
+    "labelNew_other": "Notifications: {{count}} new",
+    "loading": "Loading…",
+    "error": "Could not load notifications.",
+    "empty": "Nothing to report for now.",
+    "manage": "Notification settings",
+    "kinds": {
+      "toReview_one": "{{count}} block to review",
+      "toReview_other": "{{count}} blocks to review",
+      "failed": "Processing failed",
+      "overdueActions_one": "Action {{count}} day overdue",
+      "overdueActions_other": "Action {{count}} days overdue",
+      "glossary_one": "{{count}} glossary term to confirm",
+      "glossary_other": "{{count}} glossary terms to confirm"
+    }
+  },
+  "settings": {
+    "description": "Your profile, language and recording preferences.",
+    "save": "Save changes",
+    "saved": "Settings saved.",
+    "error": "Could not save. Try again.",
+    "cancel": "Cancel",
+    "sections": "Settings sections",
+    "tabs": {
+      "profile": "Profile",
+      "language": "Language",
+      "notifications": "Notifications",
+      "recording": "Recording & privacy"
+    },
+    "profile": {
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove",
+      "fullName": "Full name",
+      "email": "Email",
+      "role": "Role",
+      "roleHint": "Only an admin can change a role.",
+      "errors": {
+        "photo": "This file is not a readable image.",
+        "fullName": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "emailTaken": "Another account already uses this email address."
+      }
+    },
+    "password": {
+      "title": "Change password",
+      "text": "You will use the new password the next time you sign in.",
+      "current": "Current password",
+      "next": "New password",
+      "confirm": "Confirm new password",
+      "hint": "At least {{min}} characters.",
+      "submit": "Change",
+      "done": "Password changed.",
+      "errors": {
+        "current": "Enter your current password.",
+        "wrong": "The current password is incorrect.",
+        "length": "Choose at least {{min}} characters.",
+        "same": "Choose a password different from the current one.",
+        "confirm": "The two passwords are different."
+      }
+    },
+    "language": {
+      "title": "Interface language",
+      "text": "The interface is in French by default. The change applies immediately."
+    },
+    "notifications": {
+      "text": "Choose what the bell tells you about.",
+      "toReview": {
+        "title": "Meetings to review",
+        "text": "When minutes contain blocks to validate."
+      },
+      "failed": {
+        "title": "Failed processing",
+        "text": "When a recording could not be analysed."
+      },
+      "overdueActions": {
+        "title": "Overdue actions",
+        "text": "When the due date of an action has passed."
+      },
+      "glossary": {
+        "title": "Terms to confirm",
+        "text": "When the AI detects a new abbreviation."
+      }
+    },
+    "recording": {
+      "title": "Recording & privacy defaults",
+      "aiDraft": {
+        "title": "Draft blocks live with AI",
+        "text": "Blocks are proposed while recording and stay “To review”."
+      },
+      "askConsent": {
+        "title": "Ask for recording consent",
+        "text": "A confirmation is required before each recording (GDPR).",
+        "warning": "Without this reminder, it is up to you to inform participants before recording: the law still requires it."
+      },
+      "deleteAudio": {
+        "title": "Delete audio after validation",
+        "text": "Keep only the validated minutes and the transcript."
+      },
+      "keepFor": "Keep recordings for",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months"
+    },
+    "leave": {
+      "title": "Leave without saving?",
+      "text": "Your changes will be lost.",
+      "stay": "Stay on page",
+      "confirm": "Leave"
+    }
   }
 }

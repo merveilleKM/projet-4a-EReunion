@@ -1,45 +1,12 @@
-import { Bell, ChevronDown, Globe, Menu, Search } from 'lucide-react'
+import { Menu, Search } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/app/auth-context'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { LANGUAGES } from '@/i18n'
-
-/** Choix de la langue EN / FR (Figma › Topbar › Language). */
-function LanguageSwitcher() {
-  const { t, i18n } = useTranslation()
-  const current = i18n.language.startsWith('en') ? 'en' : 'fr'
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label={t('topbar.language')}
-        className="flex h-8 cursor-pointer items-center gap-1.5 rounded-field border border-border px-2.5 text-body font-semibold text-text-muted hover:bg-neutral-bg"
-      >
-        <Globe className="size-4" aria-hidden />
-        {current.toUpperCase()}
-        <ChevronDown className="size-3.5" aria-hidden />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup value={current} onValueChange={(lng) => void i18n.changeLanguage(lng)}>
-          {LANGUAGES.map((lng) => (
-            <DropdownMenuRadioItem key={lng} value={lng}>
-              {lng === 'fr' ? 'Français' : 'English'}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
+import { LanguageSwitcher } from './LanguageSwitcher'
+import { NotificationsMenu } from './NotificationsMenu'
 
 /**
  * Barre du haut 64 px (Figma › Components › Topbar) :
@@ -78,7 +45,7 @@ export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
         <Menu className="size-5!" aria-hidden />
       </Button>
 
-      <form role="search" onSubmit={handleSubmit} className="w-full max-w-[420px]">
+      <form role="search" onSubmit={handleSubmit} className="w-full min-w-0 max-w-[420px]">
         <label htmlFor="global-search" className="sr-only">
           {t('topbar.searchLabel')}
         </label>
@@ -99,12 +66,19 @@ export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
         </div>
       </form>
 
-      <div className="ml-auto flex items-center gap-4">
+      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
         <LanguageSwitcher />
-        <Button variant="ghost" size="icon" className="hidden size-9 text-text-muted sm:inline-flex" aria-label={t('topbar.notifications')}>
-          <Bell className="size-5!" aria-hidden />
-        </Button>
-        {user && <Avatar name={user.fullName} className="hidden sm:inline-flex" />}
+        {user && <NotificationsMenu key={user.id} user={user} />}
+        {user && (
+          <Link
+            to="/settings#profile"
+            aria-label={t('nav.profile')}
+            title={t('nav.profile')}
+            className="hidden rounded-full transition-opacity hover:opacity-80 sm:inline-flex"
+          >
+            <Avatar name={user.fullName} src={user.photo} />
+          </Link>
+        )}
       </div>
     </header>
   )
