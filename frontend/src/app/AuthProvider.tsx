@@ -1,38 +1,66 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { fetchCurrentUser } from '@/api/auth'
+import { getToken, onUnauthorized, setToken } from '@/api/client'
 import type { User } from '@/api/types'
 import { AuthContext, type AuthState } from './auth-context'
 
-const STORAGE_KEY = 'ereunion.user'
-
-function readSavedUser(): User | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? (JSON.parse(raw) as User) : null
-  } catch {
-    return null
-  }
-}
-
 /**
- * Authentification provisoire (données fictives) : l'utilisateur est gardé dans
- * le navigateur. Avec le backend, login() appellera l'API et stockera le jeton JWT.
+ * Authentification JWT reliée au backend FastAPI (/auth/login et /auth/me).
+ * Le jeton est stocké en localStorage (se souvenir de moi) ou sessionStorage.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(readSavedUser)
+  const queryClient = useQueryClient()
+  const [user, setUser] = useState<User | null>(null)
+  const [isLoading, setIsLoading] = useState<boolean>(() => Boolean(getToken()))
+
+  useEffect(() => {
+    if (!getToken()) return
+    let cancelled = false
+    fetchCurrentUser()
+      .then((me) => {
+        if (!cancelled) setUser(me)
+      })
+      .catch(() => {
+        setToken(null)
+        if (!cancelled) setUser(null)
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    return onUnauthorized(() => {
+      setUser(null)
+      queryClient.clear()
+    })
+  }, [queryClient])
+
+  const login = useCallback(
+    (u: User) => {
+      setUser(u)
+      queryClient.clear()
+    },
+    [queryClient],
+  )
+
+  const logout = useCallback(() => {
+    setToken(null)
+    setUser(null)
+    queryClient.clear()
+  }, [queryClient])
+
+  const update = useCallback((u: User) => {
+    setUser(u)
+  }, [])
 
   const value = useMemo<AuthState>(
-    () => ({
-      user,
-      login: (u) => {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(u))
-        setUser(u)
-      },
-      logout: () => {
-        localStorage.removeItem(STORAGE_KEY)
-        setUser(null)
-      },
-    }),
-    [user],
+    () => ({ user, isLoading, login, logout, update }),
+    [user, isLoading, login, logout, update],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

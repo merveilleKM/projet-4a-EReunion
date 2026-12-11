@@ -4,20 +4,19 @@ import en from './locales/en.json'
 import fr from './locales/fr.json'
 
 /**
- * Traductions de l'interface. Le français est la langue par défaut ;
+ * Traductions de l'interface. L'anglais est la langue par défaut (exigence cahier des charges) ;
  * le choix de l'utilisateur est mémorisé dans le navigateur (localStorage).
- * Dans un composant : const { t } = useTranslation();  t('nav.meetings')
  */
-export const LANGUAGES = ['fr', 'en'] as const
+export const LANGUAGES = ['en', 'fr'] as const
 export type Language = (typeof LANGUAGES)[number]
 
 const STORAGE_KEY = 'ereunion.lang'
 const saved = localStorage.getItem(STORAGE_KEY)
 
 void i18n.use(initReactI18next).init({
-  resources: { fr: { translation: fr }, en: { translation: en } },
-  lng: saved === 'en' ? 'en' : 'fr',
-  fallbackLng: 'fr',
+  resources: { en: { translation: en }, fr: { translation: fr } },
+  lng: saved === 'fr' ? 'fr' : 'en',
+  fallbackLng: 'en',
   interpolation: { escapeValue: false }, // React échappe déjà le HTML
 })
 

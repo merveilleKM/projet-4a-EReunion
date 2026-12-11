@@ -5,8 +5,18 @@ import { useAuth } from './auth-context'
 
 /** Routes protégées : sans connexion, on est renvoyé vers /login (puis ramené à la page demandée). */
 export function RequireAuth() {
-  const { user } = useAuth()
+  const { user, isLoading } = useAuth()
+  const { t } = useTranslation()
   const location = useLocation()
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center text-body text-text-muted">
+        {t('meetings.loading')}
+      </div>
+    )
+  }
+
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
   return <Outlet />
 }

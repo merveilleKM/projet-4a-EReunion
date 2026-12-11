@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Role = Literal["admin", "editor"]
+Role = Literal["admin", "redacteur"]
 BlockStatus = Literal["to_review", "validated"]
 
 
@@ -21,7 +21,7 @@ class UserCreate(BaseModel):
     email: str = Field(min_length=3, max_length=255)
     full_name: str = Field(default="", max_length=255)
     password: str = Field(min_length=6, max_length=72)
-    role: Role = "editor"
+    role: Role = "redacteur"
 
 
 class UserUpdate(BaseModel):
